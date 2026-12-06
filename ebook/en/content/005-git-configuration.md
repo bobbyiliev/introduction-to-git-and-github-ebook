@@ -1,75 +1,92 @@
 # Git Configuration
 
-The first time you set up Git on your machine, you would need to do some initial configuration.
+The first time you use Git on a computer, you need to tell it who you are and set a few defaults. You only do this once per computer.
 
-There are a few main things that you would need to configure:
+You will configure:
 
-* Your details: like your name and email address
-* Your Git Editor
-* The default branch name: we will learn more about branches later on
+* Your name and email address, which Git adds to every commit
+* The default branch name for new repositories
+* The text editor Git opens when it needs you to type a message
+* How `git pull` combines changes
 
-We can change all of those things by using the `git config` command.
+All of this is done with the `git config` command.
 
-Let's get started with the initial configuration!
+## Your name and email
 
-### The `git config` command
-
-In order to configure your Git details like your user name and your email address, you need to use the following command:
-
-* Configuring your Git user name:
+Set the name and email address that will appear in your commits:
 
 ```bash
-git config --global user.name "Your Name"
+git config --global user.name "Alex Doe"
+git config --global user.email "alex@example.com"
 ```
 
-* Configuring your Git email address:
+> Tip: Use the same email address that you use for your GitHub account. GitHub uses it to link your commits to your profile.
 
-```bash
-git config --global user.email johndoe@example.com
-```
+## The default branch name
 
-> Usually, it is good to have a matching user name and email for your local Git configuration and your GitHub profile details
-
-* Configuring your Git default editor
-
-In some cases, when running Git commands via your terminal, an editor will open where you could type a commit message, for example. To specify your default editor, you need to run the following command:
-
-```bash
-git config --global core.editor nano
-```
-
-You can change the `nano` editor with another editor like `vim` or `emacs` based on your personal preferences.
-
-* Configuring the default branch name
-
-Whenever creating a new repository on your local machine, it gets initialized with a specific branch name which might be different from the default branch on GitHub. To make sure that the branch name on your local machine matches the default branch name on GitHub, you can use the following command:
+When you create a new repository with `git init`, Git creates a first branch. Today the common name for this branch is `main`, and GitHub uses `main` for new repositories too. Older repositories often use `master`. To make sure your local repositories match GitHub, run:
 
 ```bash
 git config --global init.defaultBranch main
 ```
 
-Finally, once you are done with all changes, you can check your current Git configuration with the following command:
+You will learn more about branches later in this book.
+
+## Your editor
+
+Some Git commands open a text editor, for example when you run `git commit` without a message. `nano` is the easiest choice for beginners:
 
 ```bash
-git config --list
+git config --global core.editor nano
+```
+
+To use `vim` instead, replace `nano` with `vim`. To use Visual Studio Code, run the command below. The `--wait` flag tells Git to wait until you close the file in VS Code.
+
+```bash
+git config --global core.editor "code --wait"
+```
+
+## How `git pull` combines changes
+
+When your branch and the branch on GitHub both have new commits, `git pull` needs to know how to combine them. If you have not told it, Git stops and asks you to choose. To use the default merge behavior, run:
+
+```bash
+git config --global pull.rebase false
+```
+
+The chapter about `git pull` explains this setting and the other options.
+
+## Check your configuration
+
+To see all of your settings and the file each one comes from, run:
+
+```bash
+git config --list --show-origin
 ```
 
 Example output:
 
+```text
+file:/home/alex/.gitconfig	user.name=Alex Doe
+file:/home/alex/.gitconfig	user.email=alex@example.com
+file:/home/alex/.gitconfig	init.defaultbranch=main
+file:/home/alex/.gitconfig	core.editor=nano
+file:/home/alex/.gitconfig	pull.rebase=false
 ```
-user.name=Bobby Iliev
-user.email=bobby@bobbyiliev.com
-core.repositoryformatversion=0
-core.filemode=true
-core.bare=false
-core.logallrefupdates=true
+
+On macOS and Windows you may see a few more lines that come with your Git installation. To check a single setting, pass its name:
+
+```bash
+git config user.name
 ```
 
-### The `~/.gitconfig` file
+```text
+Alex Doe
+```
 
-As we used the `--global` option in our commands, all of those Global Git settings would be stored in a .gitconfig` file inside your home directory.
+## The `~/.gitconfig` file
 
-We can use the `cat` command to check the content of the file:
+The `--global` option stores your settings in a file called `.gitconfig` in your home directory (`C:\Users\your_username\.gitconfig` on Windows). You can view it with the `cat` command:
 
 ```bash
 cat ~/.gitconfig
@@ -77,24 +94,33 @@ cat ~/.gitconfig
 
 Example output:
 
-```
+```text
 [user]
-        name = Bobby Iliev
-        email = bobby@bobbyiliev.com
+	name = Alex Doe
+	email = alex@example.com
+[init]
+	defaultBranch = main
+[core]
+	editor = nano
+[pull]
+	rebase = false
 ```
 
-You can even change the file manually with your favorite text editor, but I personally prefer to use the `git config` command to prevent any syntax problems.
+You can edit this file by hand, but the `git config` command is safer because it avoids syntax mistakes.
 
-### Repository specific git configurations
+## Settings for one repository
 
-So far we have been using the `--global` option with all of our changes to our git configurations and this results in any configuration changes applying to all repositories. You might however want to change the configuration for only one specific repository. 
-You can do this easily by running the same git config commands mentioned earlier but with out the `--global` option. This will save the changes for only the respository you are crrently in and leave your global settings the same as they were before. 
+Settings made with `--global` apply to all of your repositories. Sometimes you want a different setting for one project, for example a work email address. To do that, go into the project folder and run the same command without `--global`:
 
-### The `.git` directory
+```bash
+git config user.email "alex@work.example.com"
+```
 
-Whenever you initialize a new project or clone one from GitHub, it would have a `.git` directory where all of the Git commits would be recorded at and also a `config` file where the configuration settings for the particular project would be stored at.
+Git saves this setting in the `.git/config` file of that repository. It overrides the global setting only for this project.
 
-You could use the `ls` command to check the contents of the `.git` folder:
+## The `.git` directory
+
+Each Git repository has a hidden `.git` directory. Git stores the whole history of the project there, together with the repository's own `config` file. You can look inside it with `ls`:
 
 ```bash
 ls .git
@@ -102,8 +128,10 @@ ls .git
 
 Output:
 
-```
-COMMIT_EDITMSG  HEAD  branches  config  description  hooks  index  info  logs  objects  refs
+```text
+COMMIT_EDITMSG  HEAD  config  description  hooks  index  info  logs  objects  refs
 ```
 
-> Note: Before running the command, you would need to be inside your project's directory. We will learn about this in the next chapters when we learn more about the `git init` command and cloning an existing repository from GitHub with the `git clone` command.
+You do not need to change anything in this folder by hand. You will create your first repository, and its `.git` directory, with the `git init` command in a later chapter.
+
+Your Git setup is now ready. In the next chapter, you will create a GitHub account.

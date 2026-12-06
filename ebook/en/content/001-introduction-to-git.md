@@ -1,21 +1,35 @@
 # Introduction to Git
 
-Welcome to this Git and GitHub basics training guide! In this **Git crash course**, you will learn the **basics of Git** so you can use Git to track your code changes and collaborate with other members of your team or open source maintainers.
+This book teaches you the basics of Git and GitHub. After reading it, you will be able to track changes in your code and work on projects together with your team or with open source maintainers.
 
-Whether you are a newcomer to programming, or an experienced one, you have to know how to use Git. Most of the projects that a small or big group of developers work on are done through GitHub or GitLab.
+## What is Git
 
-It makes working with other developers so much more exciting and enjoyable, just by creating a new branch, adding all your brilliant ideas to the code that can help the project, committing it, and then pushing it to GitHub or GitLab. Then after the PR(pull request) has been opened, reviewed, and then merged, you can get back to your code and continue adding more awesome stuff. After pulling the changes from the main/master branch, of course.
+[Git](https://git-scm.com/) is a free and open source version control system. It records every change you make to the files in a project, so you can see what changed, when, and who changed it, and go back to an earlier version when something breaks.
 
-If what you just read doesn't make any sense to you, don't worry. Everything will be explained in this eBook!
+Git was created in 2005 by [Linus Torvalds](https://en.wikipedia.org/wiki/Linus_Torvalds), who also created Linux. He needed a fast and reliable tool to manage the work of thousands of developers on the Linux kernel. Its main goals are speed, data integrity, and support for many people working on the same code at the same time.
 
-This eBook will show you the basics of how to start using Git and try to help you get more comfortable with it. 
+## Why everyone uses Git
 
-It does look a bit scary in the beginning, but don't worry. It's not as frightening as it seems, and hopefully, after reading this eBook, you can get a bit more comfortable with Git.
+Today Git is the standard tool for version control. Almost every software project uses it, from small personal projects to the largest companies. Whether you are new to programming or have years of experience, you will need Git in your work.
 
-Learning Git is essential for every programmer. Even some of the biggest companies use GitHub for their projects. Remember that the more you use it, the more you're going to get used to it.
+Git runs on your own computer. To share your code with other people, you push it to a hosting service. The most common ones are:
 
-[Git](https://git-scm.com/) is without a doubt the most popular open-source version control system for tracking changes in source code out there.
+* **GitHub**, the largest one, and the one this book uses
+* **GitLab**
+* **Bitbucket**
 
-The original author of git is [Linus Torvalds](https://en.wikipedia.org/wiki/Linus_Torvalds), who is also the creator of **Linux**.
+They all work with the same Git commands, so what you learn here applies to all of them.
 
-Git is designed to help programmers coordinating work with each other. Its goals include speed, data integrity, and support for distributed workflows.
+## What this book covers
+
+A typical day with Git looks like this: you create a new branch, make your changes, commit them, and push the branch to GitHub. Then you open a pull request (PR). Other people review it, and when it is approved, it gets merged into the `main` branch. After that, you pull the latest changes and start on the next task.
+
+If some of these words are new to you, that is fine. Each chapter explains one step, in the order you will need it:
+
+* Installing and configuring Git
+* Creating a repository and making your first commits
+* Connecting to GitHub and pushing your code
+* Working with branches, merging, and pull requests
+* Undoing changes and other everyday commands
+
+Git can look complicated at first. The more you use it, the more natural it becomes.

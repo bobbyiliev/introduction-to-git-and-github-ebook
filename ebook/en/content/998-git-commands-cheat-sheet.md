@@ -1,218 +1,126 @@
 # Git Cheat Sheet
 
-Here is a list of the Git commands mentioned throughout the eBook
+This page lists the Git commands from this book, grouped by task. Keep it open while you work until the commands become a habit.
 
-* Git Configuration
+## Setup
 
-Before you initialize a new git repository or start making commits, you should set up your git identity. 
-
-To change the name that is associated with your commits, you can use the `git config` command:
+Set your name and email once per computer. Git adds them to every commit you make.
 
 ```bash
-git config --global user.name "Your Name"
+git config --global user.name "Alex Doe"
+git config --global user.email "alex@example.com"
+git config --global init.defaultBranch main
+git config --global pull.rebase false
+git config --list
 ```
 
-The same would go for changing your email address associated with your commits as well:
+Create a short alias for a command you use often:
 
 ```bash
-git config --global user.email "yourmail@example.com"
+git config --global alias.st status
 ```
 
-That way, once you have the above configured when you make a commit and then check the git log, you will be able to see that the commit is associated with the details that you've configured above.
+## Start a repository
 
 ```bash
-git log
+# Turn the current folder into a Git repository
+git init
+
+# Copy a repository from GitHub to your computer
+git clone https://github.com/your_username/demo-repo.git
 ```
 
-In my case the output looks like this:
-
-```
-commit 45f96b8c2ef143011f11b5f6cc7a3ae20db5349d (HEAD -> main, origin/master, origin/HEAD)
-Author: Bobby Iliev <bobby@bobbyiliev.com>
-Date:   Fri Jun 19 17:03:53 2020 +0300
-
-    Nginx server name for www version (#26)
-
-```
-
-### Initializing a project
-
-To initialize a new local git project, open your git or bash terminal, `cd` to the directory that you would like your project to be stored at, and then run:
+## Daily work
 
 ```bash
-git init .
+git status                      # see what changed
+git diff                        # changes not staged yet
+git diff --staged               # changes staged for the next commit
+git add README.md               # stage one file
+git add .                       # stage all changes in this folder
+git commit -m "Add README"      # save the staged changes
+git rm old_file.txt             # delete a file and stage the deletion
+git mv old_name.md new_name.md  # rename a file and stage the rename
 ```
 
-If you already have an existing project in GitHub, for example, you can clone it by using the git clone command:
+## Branches
 
 ```bash
-git clone your_project_url
+git branch                      # list local branches
+git branch -a                   # list local and remote branches
+git switch -c newFeature        # create a branch and switch to it
+git switch main                 # switch to an existing branch
+git merge newFeature            # merge newFeature into the current branch
+git rebase main                 # replay your branch commits on top of main
+git branch -d newFeature        # delete a merged branch
 ```
 
-### Current status
+Older guides use `git checkout branch_name` and `git checkout -b branch_name`. These still work, but `git switch` does only one job and is easier to read.
 
-To check the current status of your local git repository, you need to use the following command:
+Example output of `git branch -a` in a repository with a remote:
 
-```bash
-git status
-```
-
-This is probably one of the most used commands as you would need to check the status of your local repository quite often to be able to tell what files have been changed, staged, or deleted.
-
-### Add a file to the staging area
-
-Let's say that you have a static HTML project, and you have already initialized your git repository.
-
-After that, at a later stage, you decide to add a new HTML file called `about-me.html`, then you've added some HTML code in there already. To add your new file so that it is also tracked in git, you first need to use the `git add` command:
-
-```bash
-git add file_name
-```
-
-This will stage your new file, which essentially means that the next time you make a commit, the change will be part of the commit.
-
-To check that, you can again run the `git status` command:
-
-```bash
-git status
-```
-
-You will see the following output:
-
-```
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Changes to be committed:
-  (use "git reset HEAD <file>..." to unstage)
-
-        new file:   about-me.html
-```
-
-### Removing files
-
-To remove a file from your git project, use the following command:
-
-```bash
-git rm some_file.txt
-```
-
-Then after that, if you run `git status` again, you will see that the `some_file.txt` file has been deleted:
-
-```
-On branch main
-Your branch is up to date with 'origin/main'.
-
-Changes to be committed:
-  (use "git reset HEAD <file>..." to unstage)
-
-        deleted:    some_file.txt
-``` 
-
-### Discard changes for a file
-
-In case that you've made a mistake and you want to discard the changes for a specific file and reset the content of that file as it was in the latest commit, you need to use the command below:
-
-```bash
-git checkout -- file_name
-```
-
-This is a convenient command as you can quickly revert a file to its original content.
-
-### Commit to local
-
-Once you've made your changes and you've staged them with the `git add` command, you need to commit your changes. 
-
-To do so, you have to use the `git commit` command:
-
-```bash
-git commit
-```
-
-This will open a text editor where you could type your commit message.
-
-Instead, you could use the `-m` flag to specify the commit message directly in your command:
-
-```bash
-git commit -m "Nice commit message here"
-```
-
-### List branches
-
-To list all of the available local branches, just run the following command:
-
-```bash
-git branch -a
-```
-
-You would get a list of both local and remote branches, the output would look like this:
-
-```
-  bugfix/nginx-www-server-name
-  develop
+```text
 * main
-  remotes/origin/HEAD -> origin/master
-  remotes/origin/bugfix/nginx-www-server-name
-  remotes/origin/develop
+  newFeature
+  remotes/origin/HEAD -> origin/main
   remotes/origin/main
 ```
 
-The `remotes` keyword indicates that those branches are remote branches.
-
-### Fetch changes from remote and merge the current branch with upstream
-
-If you are working together with a team of developers working on the same project, more often than not, you would need to fetch the changes that your colleagues have made to have them locally on your PC.
-
-To do that, all you need to do is to use the `git pull` command:
+## Remote repositories
 
 ```bash
-git pull origin branch_name
+git remote -v                                                      # list remotes
+git remote add origin git@github.com:your_username/demo-repo.git   # connect to GitHub
+git push -u origin main         # first push of a branch, sets the upstream
+git push                        # push new commits
+git fetch                       # download changes without merging them
+git fetch --prune               # also remove references to deleted remote branches
+git pull                        # fetch and merge into the current branch
+git push origin --delete newFeature   # delete a branch on GitHub
 ```
 
-Note that this will also merge the new changes to the current branch that you are checked into.
-
-### Create a new branch
-
-To create a new branch, all you need to do is use the `git branch` command:
+## Undo changes
 
 ```bash
-git branch branch_name
+git restore README.md           # discard changes in a file
+git restore --staged README.md  # unstage a file, keep the changes
+git commit --amend              # change the last commit (before you push it)
+git revert a655aac              # new commit that undoes an old commit
+git reset --soft HEAD~1         # undo the last commit, keep the changes staged
+git reset --hard HEAD~1         # undo the last commit and delete its changes
+git reflog                      # list where HEAD has been, to recover lost commits
+git push --force-with-lease     # push rewritten history to your own branch
 ```
 
-Instead of the above, I prefer using the following command as it creates a new branch and also switches you to the newly created branch:
+Use `git reset --hard` with care, because it deletes changes you have not committed. Do not rebase or reset commits that other people already pulled. Use `git revert` for those instead.
+
+## Inspect history
 
 ```bash
-git checkout -b branch_name
+git log                         # full commit history
+git log --oneline --graph       # short history with branches drawn
+git show a655aac                # details and changes of one commit
 ```
 
-If the `branch_name` already exists, you would get a warning that the branch name exists and you would not be checked out to it,
+Example output of `git log --oneline --graph` after merging `newFeature` into `main`:
 
-### Push local changes to remote
+```text
+*   2fcf919 Merge branch 'newFeature'
+|\
+| * a655aac Add feature1.html
+* | c4ac37b Update README
+|/
+* 9388d49 Add README
+```
 
-Then finally, once you've made all of your changes, you've staged them with the `git add .` command, and then you committed the changes with the `git commit` command, you have to push those changes to the remote git repository.
-
-To do so, just use the `git push` command:
+## Stash
 
 ```bash
-git push origin branch_name
+git stash                       # put unfinished changes aside
+git stash list                  # list stashed changes
+git stash pop                   # bring back the last stash and remove it from the list
+git stash apply                 # bring back the last stash and keep it in the list
+git stash drop                  # delete the last stash
 ```
 
-### Delete a branch
-
-```bash
-git branch -d branch_name
-```
-
-### Switch to a new branch
-
-```bash
-git checkout branch_name
-```
-
-As mentioned above, if you add the `-b` flag, it would create the branch if it does not exist.
-
-### Conclusion
-
-Knowing the above commands will let you manage your project like a pro!
-
-If you are interested in improving your command line skills in general, I strongly recommend this [Linux Command-line basics course here](https://devdojo.com/course/linux-command-line-basics)!
+If you want to get better at the command line in general, take a look at this [Linux Command Line Basics course](https://devdojo.com/course/linux-command-line-basics).

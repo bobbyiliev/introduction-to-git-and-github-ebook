@@ -1,15 +1,15 @@
 # Conclusion
 
-Congratulations! You have just completed the Git basics guide!
+Thank you for reading this introduction to Git and GitHub. You now know the basics: how to track changes, work with branches, push your work to GitHub and collaborate through pull requests.
 
-If you found this useful, be sure to star the project on [GitHub](https://github.com/bobbyiliev/introduction-to-git-and-github-ebook)!
+## Next steps
 
-If you have any suggestions for improvements, make sure to contribute pull requests or open issues.
+- **Practise on a real project.** Create a repository on GitHub, clone it, and push a project you are working on. Use branches and pull requests even when you work alone, so the workflow becomes a habit.
+- **Contribute to open source.** Fix a typo in documentation, improve a README, or pick an issue labeled `good first issue`. Every October, [Hacktoberfest](https://hacktoberfest.com) is a good reason to make your first contributions.
+- **Read the official docs.** The free [Pro Git book](https://git-scm.com/book) explains how Git works in depth, and [GitHub Docs](https://docs.github.com) covers everything on GitHub. The [GitHub Training Kit](https://training.github.com/) has printable cheat sheets.
 
-In this introduction to Git and GitHub eBook, we just covered the basics, but you still have enough under your belt to start using Git and start contributing to some awesome open source projects!
+If you found this book useful, please star the project on [GitHub](https://github.com/bobbyiliev/introduction-to-git-and-github-ebook). If you have suggestions, open an issue or a pull request.
 
-As the next step, try to create a GitHub project, clone it locally and push a project that you've been working on to GitHub! I could also recommend the following [GitHub training here](https://training.github.com/).
+If this book helped you contribute to an open source project, post about it and tag [@bobbyiliev_](https://x.com/bobbyiliev_) so I can check it out.
 
-In case that this eBook inspired you to contribute to some amazing open-source project, make sure to tweet about it and tag [@bobbyiliev_](https://twitter.com) so that we can check it out!
-
-Congrats again on completing this eBook!
+Congratulations on finishing this eBook.

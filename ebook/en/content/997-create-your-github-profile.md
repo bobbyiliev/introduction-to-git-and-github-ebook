@@ -1,88 +1,86 @@
 # Create your GitHub profile
 
-Apart from looking awesome, a good GitHub profile shows people what you can do and gives you a chance to show it off. Also, job applications often include a section to add your GitHub profile link so this can be your chance to shine 💫
+Your GitHub profile shows people what you work on and what you can do. Many job applications ask for a link to it, so a clear profile with a short introduction and your best projects is worth the time.
 
-<img src="https://i.imgur.com/TkXywOV.png" alt="profile-pic" width="600"/>
+<img src="https://i.imgur.com/TkXywOV.png" alt="Example of a GitHub profile with a profile README" width="600"/>
 
-[View full profile](https://github.com/elenajp)
+[View the full example profile](https://github.com/elenajp)
 
-### Markdown
+## Create your profile repository
 
-To create a GitHub profile, you need to understand Markdown. Markdown is a lightweight markup language for creating formatted text using a plain-text editor. Check out this
-[Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#images).
+GitHub shows a README on your profile page if you have a repository with the same name as your username. For the user `your_username`, that is the repository `your_username/your_username`.
 
-### Create a GitHub repository for your profile page
+1. Go to [github.com/new](https://github.com/new).
+2. Enter your username as the repository name. GitHub shows a message that this is a special repository for your profile.
+3. Make the repository **Public**. GitHub only shows the README on your profile if the repository is public.
+4. Choose to add a README file, then click **Create repository**.
 
-First of all you need to create a new repository. Use this link https://github.com/new to do so. You must name your repository the same as your GitHub username as shown below:
+The new `README.md` file is now on your profile. Edit it on GitHub, or clone the repository and edit it on your computer:
 
-<img src="https://i.imgur.com/kuiey7L.png" alt="create-repo" width="600"/>
-
-You will discover your secret/special repository! Make the repository public and select add a README file. Then you are done creating your repository. I recommend making your repository private whilst you work on it and then making it public once complete. Now time to add content and make it look awesome.
-
-**Tip:** When working on a markdown file in your development environment, you can preview what the page will look like by pressing ```CMD+Shift+V``` or ```Ctrl+Shift+V```
- 
-### Adding a header
-
-The first thing people on your profile notice is the header. Perhaps you could add a photo of something you love, your hobby, art that inspires you, an image of some code you worked on, etc. You could even have your profile picture match it. I recommend an actual photo of yourself, rather than a cartoon. The markdown needed is:
-
-```
-![Repository Banner](https://raw.githubusercontent.com/GITHUB-USERNAME/GITHUB-USERNAME/banner_photo.png)
+```bash
+git clone https://github.com/your_username/your_username.git
 ```
 
-Here is a website that allows you to generate header images for your GitHub profile READMEs. https://reheader.glitch.me/
+The README uses Markdown. See the GitHub Markdown Cheatsheet chapter for the syntax. In VS Code, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> on macOS) to preview the file before you push it.
 
-### Introduce yourself
-Say hello to your visitors. Write an introductory paragraph. Tell them a bit about yourself, where you are from, what inspires you. This section is where you can let your personality shine though.
+## What to put in your README
 
-### Mention what you are up to
-You can show visitors to your profile what you are up to and what you are working on. This is a great way for them to get to know a bit more about you.
-- 🧐 I'm interested in...
-- 🔭 I’m currently working on...
-- 🌱 I’m currently studying...
-- 👯 I’m looking to...
-- 🤔 I’m looking for help with...
-- 💬 Ask me about...
-- ⚡ Fun fact:...
+Keep it short. A visitor should understand who you are in a few seconds. A good profile README has:
 
-### Include statistics
-You can display your GitHub stats on your profile. These include displaying total commits made, total pull requests, total issues etc. Check out these cool themes to display your statistics:
+- **A header image (optional):** a banner with your name, a photo of something you like, or code you worked on. Add the image file to the repository and link to it. If you want to generate one, [REHeader](https://reheader.khaleelgibran.com/) creates header images for profile READMEs.
+- **A short introduction:** your name, where you are from, and what you do or want to do.
+- **What you are working on:** current projects, what you are learning, and what people can ask you about.
+- **Links:** your website, blog, or social accounts.
 
-<img src="https://i.imgur.com/jUjiTSM.png" alt="create-repo" width="400"/>
+Here is a simple example:
 
-[Click here](https://github.com/anuraghazra/github-readme-stats#themes) to use one of these cool themes
+```markdown
+![Banner showing my name](banner.png)
 
-### Add social media buttons
-Adding social media buttons is a great way to direct visitors or even employers to your social media platforms. For example to add Twitter:
+## Hi, I'm Alex Doe
 
-[![Twitter URL](https://img.shields.io/twitter/url/https/twitter.com/USER-NAME.svg?style=social&label=Twitter)](https://twitter.com/USER-NAME)
-````
-[![Twitter URL](https://img.shields.io/twitter/url/https/twitter.com/USER-NAME.svg?style=social&label=Twitter)](https://twitter.com/USER-NAME)
-````
+I'm a back-end developer from Berlin. I like Python, Linux and open source.
 
-### Pin repositories to your GitHub profile
+- I'm currently working on a weather app that uses two public APIs.
+- I'm learning Docker and GitHub Actions.
+- Ask me about Git, Python or Linux.
+- Fun fact: I write code best before 9 a.m.
 
-As the number of repositories you've created or contributed to grows, you might want to showcase a few of these repositories straight on your profile. This feature is extra useful when you want to present your portfolio to a potential employer and want them to see the work you are proudest of first!
+[![X](https://img.shields.io/badge/X-your__username-000000?logo=x)](https://x.com/your_username)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-your__username-0A66C2?logo=linkedin)](https://www.linkedin.com/in/your_username)
+```
 
-This is how you do it:
+The last two lines show badges from [shields.io](https://shields.io) that link to your accounts. Replace `your_username` with your own handle. In the badge URL, a single `_` becomes a space, so write `__` for an underscore.
 
-In the top right corner, click on your profile photo and select "Your profile" from the menu: 
+## Fill in your profile settings
 
-![your profile button](https://user-images.githubusercontent.com/21223421/138660821-9a53c9a0-825f-4d46-a6e1-72037b52cc5f.png)
+Your profile also shows details from your account settings. Click your profile picture in the top right corner, then go to **Settings > Public profile**. Here you can:
 
-In the section saying "Popular repositories" or "Pinned", click on "Customize your pins":
+- Upload a profile picture. A clear photo of yourself works well.
+- Add your name, a short bio, your pronouns, company and location.
+- Add a website and up to four social accounts. GitHub shows them under your name, so you do not need badges for these.
+
+Click **Update profile** to save your changes.
+
+## Pin your best repositories
+
+As the number of your repositories grows, you can pin up to six repositories or gists to the top of your profile. This helps a visitor, for example an employer, see the work you are most proud of first.
+
+Click your profile picture in the top right corner and select **Your profile**. In the "Popular repositories" or "Pinned" section, click **Customize your pins**:
 
 ![customize your pins button](https://user-images.githubusercontent.com/21223421/138660927-daef01dc-ae1c-4abc-8b8a-3769733a549e.png)
 
-After the previous step, the "Edit pinned items" modal will open. Here, you can choose a combination of up to six repositories and/or gists to display:
+The "Edit pinned items" window opens. Select up to six repositories and gists:
 
 ![choose repositories](https://user-images.githubusercontent.com/21223421/138660995-73a57380-72c1-4272-8648-6d62adfb1e3d.png)
 
-Once you've decided which repositories you want to pin, click "Save pins".
+Click **Save pins** when you are done.
 
-### Get inspired
-Check out these useful links to inspire you, to help you with your GitHub profile:
-* https://github.com/abhisheknaiidu/awesome-github-profile-readme
-* https://github.com/elangosundar/awesome-README-templates
+## Get inspired
 
-### Be creative
-This is a fun project to work on. Be creative! There is a lot more you can add to your profile. From adding different statistics, technologies & tools you use, emoji GIFs, etc. You can ask friends or other developers their opinions of your GitHub profile. Remember don't overdo it. No one wants super fast animations or flashing images that will hurt their eyes. Think of nice color themes, what works well together, and add a nice profile pic. Good luck!
+These lists collect profile READMEs from other developers:
+
+- https://github.com/abhisheknaiidu/awesome-github-profile-readme
+- https://github.com/elangosundar/awesome-README-templates
+
+Look at a few, then make your own. Keep it clear and easy to read, and avoid fast animations or flashing images. Ask a friend to look at your profile and tell you what they notice first. For all profile options, see [Personalizing your profile](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/personalizing-your-profile) in the GitHub docs.

@@ -1,130 +1,218 @@
-
 # Git Rebase
 
-Rebasing is often used as an alternative to merging. Rebasing a branch updates one branch with another by applying the commits of one branch on top of the commits of another branch. For example, if working on a feature branch that is out of date with a dev branch, rebasing the feature branch onto dev will allow all the new commits from dev to be included in feature. Here’s what this looks like visually:
+`git rebase` is another way to bring changes from one branch into another. Instead of joining two branches with a merge commit, it moves your commits so that they start from the latest commit of the other branch. You can also use it to clean up your own commits before you share them.
 
-### Visualization of the command :
-![image](https://user-images.githubusercontent.com/54790525/138965417-52f36e80-fbd1-4eaa-8914-1a228988c4f4.png)
-![image](https://user-images.githubusercontent.com/54790525/138965429-87265772-b89a-4a31-9deb-3a902d885540.png)
+## What rebase does
 
+Say you created a `feature` branch from `dev`. While you work on `feature`, other people add new commits to `dev`:
 
-### Syntax : 
-```bash
-git rebase feature dev
-```
-where branch1 is the branch we want to rebase to the master.
+![Before rebase](https://user-images.githubusercontent.com/54790525/138965417-52f36e80-fbd1-4eaa-8914-1a228988c4f4.png)
 
-### Difference between Merge and Rebase : 
-Many people think that `Merge` and `Rebase` commands perform the same job but actually they are completely different and we will discuss this in the following lines.
+When you rebase `feature` onto `dev`, Git takes your commits from `feature` and applies them again, one by one, on top of the latest commit of `dev`:
 
--  #### Merge : 
-  This command is used to integrate changes from some branch to another branch with keeping the merged branch at its base so you can easily return to earlier version of code if you want and the following picture show that : 
-  ![Merge](https://i.imgur.com/jD4yhZ5.png)
+![After rebase](https://user-images.githubusercontent.com/54790525/138965429-87265772-b89a-4a31-9deb-3a902d885540.png)
 
-### typical use of rebasing
-#### Updating a Feature Branch
-Lets say you’re working away on a feature branch, minding your own business.
-![image](https://user-images.githubusercontent.com/54790525/138965621-337737eb-6758-4556-891b-54795a4735df.png)
+Your branch now includes all the new commits from `dev`, and the history is a straight line. The rebased commits get new hashes, because Git creates them again.
 
-Then you notice some new commits on dev that you’d like to have in your feature branch, since the new commits may affect how you implement the feature.
+## Rebase or merge
 
-![image](https://user-images.githubusercontent.com/54790525/138965666-88f517f6-2906-4c7e-8937-e53404812c21.png)
+Both commands bring the changes from one branch into another. The difference is in the history:
 
+* `git merge` keeps the history exactly as it happened and adds a merge commit that joins the two branches. It never changes existing commits.
+* `git rebase` rewrites your commits on top of the other branch. The history is a straight line without merge commits, which is easier to read.
 
-You decide to run git rebase dev from your feature branch to get up-to-date with dev.
-However when you run the rebase command, there are some conflicts between the changes you made on feature and the new commits on dev. Thankfully, the rebase process goes through each commit one at a time and so as soon as it notices a conflict on a commit, git will provide a message in the terminal outlining what files need to be resolved. Once you’ve resolved the conflict, you git add your changes to the commit and run git rebase --continue to continue the rebase process. If there are no more conflicts, you will have successfully rebased your feature branch onto dev.
+A common approach:
 
-![image](https://user-images.githubusercontent.com/54790525/138965979-f207053e-afcf-49a6-a392-fe4fd530011a.png)
+* Use `git rebase` to update your own feature branch with the latest changes from `main`, and to clean up your commits before you open a pull request.
+* Use `git merge` (or the merge button in a pull request) to bring a finished feature into `main`.
+* Do not rebase commits that other people already use. See the golden rule below.
 
-Now you can continue working on your feature with the latest commits from dev included in feature and all is well again in the world. This process can repeat itself if the dev branch is updated with additional commits.
+## Rebasing a feature branch
 
-- #### Rebase :
-  On the other hand `Rebase` command is used to transfer the base of the branch to be based at the last commit of the current branch which make them as one branch as shown in the picture at the top.
-
-### Rebasing interactively :
-
-You can also rebase a branche on another `interactively`. This means that you will be prompted for options.
-The basic command looks like this:
+In the `demo-repo` project, your `newFeature` branch has a commit that `main` does not have, and `main` has a new commit that `newFeature` does not have:
 
 ```bash
-git rebase -i feature main
+git log --oneline --graph --all
 ```
 
-This will open your favorite editor (probably `vi` or `vscode`).
+```text
+* b62aaac Update README
+| * 3d19aa0 Add feature text
+|/
+* 0f5b36a Add feature1.html
+* e16dbce Initial commit
+```
 
-Let's create an example:
+Switch to your feature branch and rebase it onto `main`:
 
 ```bash
-git switch main
-git checkout -b feature-interactive
-echo "<p>Rebasing interactively is super cool</p>" >> feature1.html
-git commit -am "Commit to test Interactive Rebase"
-echo "<p>With interactive rebasing you can do really cool stuff</p>" >> feature1.html
-git commit -am "Commit to test Interactive Rebase"
+git switch newFeature
+git rebase main
 ```
 
-So you are now on the `feature-interactive` branch with a commit on this branch that doesn't exist on the `main` branch, and there is a new commit on the `main` that is not in your branch.
+```text
+Successfully rebased and updated refs/heads/newFeature.
+```
 
-Now using the interactive rebase commande:
+Check the history again:
+
+```text
+* 3ab5cc2 Add feature text
+* b62aaac Update README
+* 0f5b36a Add feature1.html
+* e16dbce Initial commit
+```
+
+Your "Add feature text" commit now comes after "Update README", and it has a new hash.
+
+## Conflicts during a rebase
+
+If your commits and the new commits on `main` change the same lines, the rebase stops at the commit with the conflict. For example, someone adds a line to the end of `feature1.html` on `main`, in the same place as your "Add feature text" change:
 
 ```bash
-git rebase -i main
+git rebase main
 ```
 
-Your favorite editor (`vi` like here or `vscode` if you've set it up correctly) should be open with something like this:
-
+```text
+Auto-merging feature1.html
+CONFLICT (content): Merge conflict in feature1.html
+error: could not apply 3ab5cc2... Add feature text
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
 ```
-pick a21b178 Commit to test Interactive Rebase
-pick cd3400c Commit to test Interactive Rebase
 
-# Rebase 1d152d4..a21b178 onto 1d152d4
+Open the file, fix the conflict markers in the same way as for a merge conflict, and stage the file:
+
+```bash
+git add feature1.html
+git rebase --continue
+```
+
+Git opens your editor with the commit message. Save and close it, and Git goes on with the next commit:
+
+```text
+[detached HEAD 6799f25] Add feature text
+ 1 file changed, 1 insertion(+)
+Successfully rebased and updated refs/heads/newFeature.
+```
+
+While a rebase is in progress, you have three options:
+
+* `git rebase --continue`: go on after you resolved the conflict and staged the files.
+* `git rebase --skip`: leave out the current commit and go on with the next one.
+* `git rebase --abort`: stop the rebase and go back to how your branch was before you started.
+
+## Interactive rebase
+
+With an interactive rebase, you can edit your own commits before you share them: change messages, combine small commits, or remove commits. Say you made three commits on `newFeature`:
+
+```text
+7117eb2 Add debug notes
+7db9345 Fix typo in contact form
+f431845 Add contact form
+```
+
+To edit the last three commits, run:
+
+```bash
+git rebase -i HEAD~3
+```
+
+Git opens your editor with a todo list. The oldest commit is at the top:
+
+```text
+pick f431845 # Add contact form
+pick 7db9345 # Fix typo in contact form
+pick 7117eb2 # Add debug notes
+
+# Rebase 6799f25..7117eb2 onto 6799f25 (3 commands)
 #
+# Commands:
 # p, pick <commit> = use commit
 # r, reword <commit> = use commit, but edit the commit message
 # e, edit <commit> = use commit, but stop for amending
 # s, squash <commit> = use commit, but meld into previous commit
-# f, fixup <commit> = like "squash", but discard this commit's log message
+# f, fixup [-C | -c] <commit> = like "squash" but keep only the previous
+#                    commit's log message, unless -C is used, in which case
+#                    keep only this commit's message; -c is same as -C but
+#                    opens the editor
 # x, exec <command> = run command (the rest of the line) using shell
 # b, break = stop here (continue rebase later with 'git rebase --continue')
 # d, drop <commit> = remove commit
-# l, label <label> = label current HEAD with a name
-# t, reset <label> = reset HEAD to a label
-# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
-# .       create a merge commit using the original merge commit's
-# .       message (or the oneline, if no original merge commit was
-# .       specified). Use -c <commit> to reword the commit message.
-#
-# These lines can be re-ordered; they are executed from top to bottom.
-#
-# If you remove a line here THAT COMMIT WILL BE LOST.
-#
-# However, if you remove everything, the rebase will be aborted.
-#
-# Note that empty commits are commented out
-```
-
-As you can see here, the first lines are the commits you made in this `feature-interactive` branche. Then, the remaining of the file is the help message.
-If you look at this help message closely, you will notice that there are plenty of options. To use them all you need to do is to prefix the commit line you want to work on by the name of the command or its shortcut letter.
-
-The basic command is `pick`, meaning that the current rebase will use these two commits to do its work.
-
-In our case, if you want to update the commit message of the second commit, you would update this file like this (we just show the first lines as the remaining are not updates):
-
-```
-pick a21b178 Commit to test Interactive Rebase
-r cd3400c Commit to test Interactive Rebase
-
-# Rebase 1d152d4..a21b178 onto 1d152d4
-#
 ...
 ```
 
-Then you would save the file, as it is `vi` here, you would hit the key `:` and type `wq`. You should now see another file opened in the same editor, where you can edit your commit message, then save the file and that's it.
+To change what happens to a commit, replace the word `pick` at the start of its line. The commands you will use most often are:
 
-You can look at the result with the following command:
+* `pick`: keep the commit as it is.
+* `reword`: keep the commit, but change its message. Git opens the editor for the new message.
+* `squash`: combine the commit with the one above it, and edit the combined message.
+* `fixup`: combine the commit with the one above it, and keep only the message of the one above.
+* `drop`: remove the commit.
 
-```bash
-git log
+For example, to fold the typo fix into the first commit and remove the debug notes, change the list to:
+
+```text
+pick f431845 # Add contact form
+fixup 7db9345 # Fix typo in contact form
+drop 7117eb2 # Add debug notes
 ```
 
-Now that you now the basics on how to use this command, take a look at the help message. There are some usefull commend in there. My favorites are the `reword`, `fixup` and `drop` but feel free to experiment by yourself.
+Save and close the file:
+
+```text
+Successfully rebased and updated refs/heads/newFeature.
+```
+
+`git log --oneline` now shows one clean commit:
+
+```text
+e1463bb Add contact form
+6799f25 Add feature text
+```
+
+## The golden rule of rebasing
+
+A rebase replaces commits with new ones. If other people already pulled the old commits, their history and yours no longer match, and you create problems for everyone. The rule is:
+
+* Do not rebase commits that other people use, such as commits on `main` or on a shared branch.
+* You can rebase your own feature branch, even after you pushed it.
+
+After you rebase a branch that you already pushed, a normal `git push` is rejected because the history changed. Use `--force-with-lease`:
+
+```bash
+git push --force-with-lease
+```
+
+```text
+To github.com:your_username/demo-repo.git
+ + db542d0...311a63e newFeature -> newFeature (forced update)
+```
+
+Unlike `--force`, the `--force-with-lease` flag refuses to push if someone else pushed new commits to the branch since you last fetched, so you do not delete their work by mistake.
+
+## Pulling with rebase
+
+When your local branch and the remote branch both have new commits, `git pull` needs to know whether to merge or rebase. With `--rebase`, Git fetches the remote commits and replays your local commits on top of them, without a merge commit:
+
+```bash
+git pull --rebase
+```
+
+```text
+From github.com:your_username/demo-repo
+   960aba6..c3b9174  main       -> origin/main
+Successfully rebased and updated refs/heads/main.
+```
+
+To make this the default for every `git pull`, run:
+
+```bash
+git config --global pull.rebase true
+```
+
+## Wrap-up
+
+Use `git rebase` to keep your feature branches up to date and your history clean, and `git merge` to bring finished work together. Follow the golden rule, and use `git push --force-with-lease` after you rebase a branch you already pushed.

@@ -1,246 +1,190 @@
 # GitHub Markdown Cheatsheet
 
-### Heading 1 
+Markdown is the plain text format GitHub uses for `README.md` files, issues, pull requests and comments. GitHub supports GitHub Flavored Markdown (GFM), which adds tables, task lists and a few other features to standard Markdown. This chapter shows the syntax you will use most.
 
-    Markup :  # Heading 1 #
+## Headings
 
-    -OR-
+Start a line with one to six `#` characters, followed by a space:
 
-    Markup :  ============= (below H1 text)
-
-### Heading 2 
-
-    Markup :  ## Heading 2 ##
-
-    -OR-
-
-    Markup: --------------- (below H2 text)
-
-### Heading 3 ###
-
-    Markup :  ### Heading 3 ###
-
-#### Heading 4 ####
-
-    Markup :  #### Heading 4 ####
-
-
-### Common text
-
-    Markup :  Common text
-
-###  _Emphasized text_
-
-    Markup :  _Emphasized text_ or *Emphasized text*
-
-### ~~Strikethrough text~~
-
-    Markup :  ~~Strikethrough text~~
-
-### __Strong text__
-
-    Markup :  __Strong text__ or **Strong text**
-
-### ___Strong emphasized text___
-
-    Markup :  ___Strong emphasized text___ or ***Strong emphasized text***
-
-### [Named Link](http://www.google.fr/ "Named link title") and http://www.google.fr/ or <http://example.com/>
-
-    Markup :  [Named Link](http://www.google.fr/ "Named link title") and http://www.google.fr/ or <http://example.com/>
-
-### [heading-1](#heading-1 "Goto heading-1")
-
-    Markup: [heading-1](#heading-1 "Goto heading-1")
-
-### Table, like this one :
-
-First Header  | Second Header
-------------- | -------------
-Content Cell  | Content Cell
-Content Cell  | Content Cell
-
-```
-First Header  | Second Header
-------------- | -------------
-Content Cell  | Content Cell
-Content Cell  | Content Cell
+```markdown
+# Heading 1
+## Heading 2
+### Heading 3
+#### Heading 4
 ```
 
-#### Adding a pipe `|` in a cell :
+GitHub creates a link anchor for every heading, so you can link to it from the same page (see Links below).
 
-First Header  | Second Header
-------------- | -------------
-Content Cell  | Content Cell
-Content Cell  | \|
+## Emphasis
 
-```
-First Header  | Second Header
-------------- | -------------
-Content Cell  | Content Cell
-Content Cell  |  \| 
+```markdown
+*Italic text* or _Italic text_
+**Bold text** or __Bold text__
+***Bold and italic text***
+~~Strikethrough text~~
 ```
 
-#### Left, right and center aligned table
+## Lists
 
-Left aligned Header | Right aligned Header | Center aligned Header
-| :--- | ---: | :---:
-Content Cell  | Content Cell | Content Cell
-Content Cell  | Content Cell | Content Cell
+Unordered lists use `-` or `*`. Indent by two or four spaces to nest a list:
 
-```
-Left aligned Header | Right aligned Header | Center aligned Header
-| :--- | ---: | :---:
-Content Cell  | Content Cell | Content Cell
-Content Cell  | Content Cell | Content Cell
+```markdown
+- First item
+- Second item
+  - Nested item
 ```
 
-### `code()`
+Ordered lists use numbers:
 
-    Markup :  `code()`
-
-```javascript
-    var specificLanguage_code = 
-    {
-        "data": {
-            "lookedUpPlatform": 1,
-            "query": "Kasabian+Test+Transmission",
-            "lookedUpItem": {
-                "name": "Test Transmission",
-                "artist": "Kasabian",
-                "album": "Kasabian",
-                "picture": null,
-                "link": "http://open.spotify.com/track/5jhJur5n4fasblLSCOcrTp"
-            }
-        }
-    }
+```markdown
+1. First step
+2. Second step
+   1. Nested step
 ```
 
-    Markup : ```javascript
-             ```
-### Unordered List
+## Task lists
 
-* Bullet list
-    * Nested bullet
-        * Sub-nested bullet etc
-* Bullet list item 2
+Task lists show checkboxes. In issues and pull requests you can tick them on the page.
 
-~~~
- Markup : * Bullet list
-              * Nested bullet
-                  * Sub-nested bullet etc
-          * Bullet list item 2
--OR-
- Markup : - Bullet list
-              - Nested bullet
-                  - Sub-nested bullet etc
-          - Bullet list item 2 
-~~~
+```markdown
+- [x] Create the repository
+- [ ] Add a README.md file
+- [ ] Open a pull request
+```
 
-### Ordered List
+## Links
 
-1. A numbered list
-    1. A nested numbered list
-    2. Which is numbered
-2. Which is numbered
+```markdown
+[Git documentation](https://git-scm.com/doc)
+<https://github.com>
+[Jump to the Headings section](#headings)
+[Contributing guide](docs/CONTRIBUTING.md)
+```
 
-~~~
- Markup : 1. A numbered list
-              1. A nested numbered list
-              2. Which is numbered
-          2. Which is numbered
-~~~
+The last example is a relative link to another file in the same repository. In issues and comments, `@your_username` mentions a person and `#123` links to issue or pull request number 123.
 
+## Images
 
-- [ ] An uncompleted task
-- [x] A completed task
+```markdown
+![Alt text that describes the image](https://example.com/screenshot.png)
+![Project logo](images/logo.png)
+```
 
-~~~
- Markup : - [ ] An uncompleted task
-          - [x] A completed task
-~~~
+The alt text is shown when the image cannot load and is read by screen readers, so describe what the image shows.
 
-- [ ] An uncompleted task
-    - [ ] A subtask
+## Code
 
-~~~
- Markup : - [ ] An uncompleted task
-              - [ ] A subtask
+Wrap inline code in single backticks: `` `git status` ``.
+
+For a code block, put three backticks on the line before and after the code. Add the language name after the first backticks to get syntax highlighting:
+
+~~~markdown
+```bash
+git switch -c newFeature
+git add feature1.html
+git commit -m "Add feature1.html"
+```
 ~~~
 
+Common language names are `bash`, `python`, `javascript`, `json`, `html`, `yaml` and `diff`.
 
-> Blockquote
->> Nested blockquote
-    Markup :  > Blockquote
-              >> Nested Blockquote
-### _Horizontal line :_
-- - - -
+## Tables
 
-    Markup :  - - - -
+Separate columns with `|` and put a line of `-` under the header row. Colons set the alignment of a column:
 
-### _Image with alt :_
+```markdown
+| Command        | What it does         | Used often |
+| :------------- | :------------------: | ---------: |
+| `git status`   | Shows changed files  |        Yes |
+| `git log`      | Shows commit history |        Yes |
+```
 
-![picture alt](http://via.placeholder.com/200x150 "Title is optional")
+`:---` aligns left, `:---:` centers and `---:` aligns right. To show a `|` inside a cell, escape it as `\|`.
 
-    Markup : ![picture alt](http://via.placeholder.com/200x150 "Title is optional")
+## Quotes and horizontal lines
 
-### Foldable text:
+```markdown
+> This is a quote.
+>
+> > This is a nested quote.
 
-<details>
-  <summary>Title 1</summary>
-  <p>Content 1 Content 1 Content 1 Content 1 Content 1</p>
-</details>
-<details>
-  <summary>Title 2</summary>
-  <p>Content 2 Content 2 Content 2 Content 2 Content 2</p>
-</details>
+---
+```
 
-    Markup : <details>
-               <summary>Title 1</summary>
-               <p>Content 1 Content 1 Content 1 Content 1 Content 1</p>
-             </details>
+Three dashes on their own line (with an empty line above) draw a horizontal line.
+
+## Alerts
+
+Alerts are quotes that GitHub shows with a color and an icon. They are useful in documentation to point out important information. There are five types:
+
+```markdown
+> [!NOTE]
+> Information the reader should notice, even when skimming.
+
+> [!TIP]
+> Advice that helps the reader do something better.
+
+> [!IMPORTANT]
+> Information the reader needs to reach their goal.
+
+> [!WARNING]
+> Something that needs attention right away to avoid problems.
+
+> [!CAUTION]
+> The possible bad results of an action.
+```
+
+Use them only where they add value. A page full of alerts is hard to read.
+
+## Footnotes
+
+Add a footnote reference with `[^1]` and write the note anywhere in the file. GitHub shows the notes at the bottom of the page:
+
+```markdown
+Git was created in 2005.[^1]
+
+[^1]: It was written by Linus Torvalds for Linux kernel development.
+```
+
+## Mermaid diagrams
+
+GitHub draws diagrams from text in a code block with the language `mermaid`. This example draws a small Git history with a feature branch:
+
+~~~markdown
+```mermaid
+gitGraph
+    commit
+    branch newFeature
+    commit
+    checkout main
+    commit
+    merge newFeature
+```
+~~~
+
+Mermaid also supports flowcharts, sequence diagrams and more. See the [Mermaid documentation](https://mermaid.js.org) for the full syntax.
+
+## Collapsed sections
+
+Use the HTML `<details>` and `<summary>` tags to hide long content until the reader clicks the title:
 
 ```html
-<h3>HTML</h3>
-<p> Some HTML code here </p>
+<details>
+<summary>Full error log</summary>
+
+Paste the long log here. Markdown works inside if you leave an empty line after the summary.
+
+</details>
 ```
 
-Link to a specific part of the page:
+## Keyboard keys
 
-### [Go To TOP](#TOP)
+The `<kbd>` tag shows text as a keyboard key:
 
-    Markup : [text goes here](#section_name)
-              section_title<a name="section_name"></a>    
+```html
+Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy.
+```
 
-### Hotkey:
+## Learn more
 
-<kbd>⌘F</kbd>
-
-<kbd>⇧⌘F</kbd>
-
-    Markup : <kbd>⌘F</kbd>
-
-### Hotkey list:
-
-| Key | Symbol |
-| --- | --- |
-| Option | ⌥ |
-| Control | ⌃ |
-| Command | ⌘ |
-| Shift | ⇧ |
-| Caps Lock | ⇪ |
-| Tab | ⇥ |
-| Esc | ⎋ |
-| Power | ⌽ |
-| Return | ↩ |
-| Delete | ⌫ |
-| Up | ↑ |
-| Down | ↓ |
-| Left | ← |
-| Right | → |
-
-### Emoji:
-
-:exclamation: Use emoji icons to enhance text. :+1:  Look up emoji codes at [emoji-cheat-sheet.com](http://emoji-cheat-sheet.com/)
-
-    Markup : Code appears between colons :EMOJICODE:
+GitHub keeps the full syntax in its [Basic writing and formatting syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) guide. To see how a file will look before you commit it, use the Preview tab when you edit a file on GitHub, or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> on macOS) in VS Code. In the next chapter, you will use this syntax to build your GitHub profile README.

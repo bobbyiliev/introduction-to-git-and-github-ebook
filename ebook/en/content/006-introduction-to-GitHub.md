@@ -1,101 +1,83 @@
 # Introduction to GitHub
 
-Before we deep dive into all of the various Git commands, let's quickly get familiar with GitHub.
+Before you learn more Git commands, take a few minutes to get familiar with GitHub.
 
-Git is essentially the tool that you use to track your code changes, and GitHub, on the other side, is a website where you can push your local projects to.
+Git is the tool that tracks the changes in your code on your computer. GitHub is a website that hosts Git repositories. You push your local projects there, and it acts as a central place where you and your team share code, review changes, and track work.
 
-This is essentially needed as it would act as a central hub where you would store your projects and all of your teammates or other people working on the same project as you would push their changes to.
+## Create a GitHub account
 
-### GitHub Registration
+To create an account, go to [github.com](https://github.com) and click **Sign up**. Enter your email address, a password, and a username. Your username will be part of all your repository URLs, for example `github.com/your_username/demo-repo`, so choose it with care.
 
-Before you get started, you would need to create an account with GitHub. You can do so via this link here:
+GitHub requires two-factor authentication (2FA) for accounts that contribute code. With 2FA, you sign in with your password plus a second step, such as a code from an authenticator app, a passkey, or a security key. GitHub asks you to set it up after you create your account. See the GitHub docs on [two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa) for details.
 
-* [Join GitHub](https://github.com/join)
+## Your GitHub profile
 
-You will get to the following page where you will need to add your new account details:
-
-![Sign up to GitHub Page](https://imgur.com/iebnKjZ.png)
-
-### GitHub Profile
-
-Once you've registered, you can go to https://github.com/YOUR_USER_NAME, and you will be able to see your public profile where you can add some information about yourself. Here is an example profile which you can check: [GitHub Profile](https://github.com/bobbyiliev)
+After you sign up, your public profile is at `https://github.com/your_username`. You can add a picture, a short bio, and a profile README there. Here is an example: [GitHub Profile](https://github.com/bobbyiliev)
 
 ![GitHub Profile](https://imgur.com/rZgIaOy.png)
 
-### Creating a new repository
+## Create a new repository
 
-If you are not familiar with the word repository, you can think of it as a project. It would hold all of the files of your application or website that you are building. People usually call their repository a repo for short.
+A repository, or *repo* for short, is a project. It holds all the files of your application or website, together with their history.
 
-To create a new repository on GitHub, you have to click on the `+` sign on the top right corner or click on the green `NEW` button in the top-left where repositories are mentioned and then click on the `New Repository` button:
+To create a new repository, click the **+** sign in the top right corner of any GitHub page and choose **New repository**:
 
 ![Create new GitHub repository](https://imgur.com/HAANHiz.png)
 
-After that, you'll get to a page where you can specify the information for your new repository like:
+On the **Create a new repository** page, fill in the following:
 
-* The name of the project: Here, make sure to use something descriptive
-* Some general description about the project and what it is about
-* Choose whether you want the repository to be Public or Private
+* **Owner**: your own account, or an organization you belong to
+* **Repository name**: a short, descriptive name, for example `demo-repo`
+* **Description** (optional): one sentence about what the project does
+* **Visibility**: **Public** or **Private** (see the next section)
+* **Add README**: creates a `README.md` file with the project name
+* **Add .gitignore**: adds a list of files that Git should ignore, with templates for many languages
+* **Add license**: adds a license file, for example MIT, that tells others how they may use your code
 
-![New repo details](https://imgur.com/T0UKCES.png)
+For this book, create a repository called `demo-repo` and leave README, .gitignore, and license turned off. You will create these files on your computer and push them, and an empty repository makes the first push simpler.
 
-Once you've added the necessary information and hit the create button, you will get to a page with some instructions on how to push your local project to GitHub:
+Click **Create repository**. Because the repository is empty, GitHub shows a **Quick setup** page with the commands to push a local project to it:
 
 ![GitHub push local project](https://imgur.com/HXRQvMu.png)
 
-We will go over those steps more in-depth in the next few chapters.
+You will go through these steps in the next chapters.
 
-### Public vs. Private repositories
+## Public and private repositories
 
-Depending on the project and whether or not it is open source, you can set your repository to be **public** or **private**.
+You choose the visibility of each repository:
 
-The main difference is that, with a public repository anyone on the internet can see that repository. Even though they'll be able to see the repository and read the code, you will be the maintainer of the project, and you will choose who can commit.
+* A **public** repository can be seen by anyone on the internet. People can read and copy the code, but only you and the people you add can make changes to it directly. Open source projects are public.
+* A **private** repository can only be seen by you and the people you invite.
 
-Whereas a private repository will only be accessible to you and those you have invited.
+You can change the visibility later in the repository settings.
 
-Public repositories are used for open source projects.
+## Add collaborators to your project
 
-### Add colaborators to your projects
+Collaborators are people who can push changes directly to your repository, for example your teammates. To add one, open the repository, go to **Settings > Collaborators**, click **Add people**, and enter their GitHub username or email address. They get an invitation that they need to accept.
 
-Colaborators are the people who actively work on the project, for example if a company has taken up a project for which some x, y, z are supposed to work, so these people are added as a colaborator by the the company.
+## The README.md file
 
-Select a GitHub repository and navigate to the settings tab, in the left side menu bar there is an option `Manage access`, there you can add the collaborators for your project.
+The `README.md` file is the introduction to your repository. GitHub shows it on the main page of the repository, below the list of files. The `.md` extension stands for Markdown, a simple text format for headings, lists, and links.
 
-### The README.md file
+A good README explains:
 
-The `README.md` file is an essential part of each project. The `.md` extension stands for Markdown.
+* What the project does
+* How to install and run it
+* How others can contribute
 
-You can think of the `README.md` file as the introduction to your repository. It's beneficial because while looking at someone's repo, you can just scroll down to their README file and have a look at what their project is all about.
+Many people decide in a few seconds whether a project is useful to them, based on its README. A clear README helps people use your project and contribute to it. For more tips, see the GitHub docs [about READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
 
-And it is crucial that your project is properly introduced. Because if the project itself isn't introduced properly, no one will spend their time helping to improve it and try to develop it further.
+## GitHub stars
 
-That's why having a good README file is necessary and it shouldn't be overlooked, and you should spend a considerable amount of your time on it.
+You can *star* a repository on GitHub. People star a repository for two main reasons:
 
-In this post, I am going to share some tips with you about how you can improve your README file, and hopefully, it will help you with your repositories.
+* To save it for later. You can find all your starred repositories in your profile.
+* To show support to the people who created and maintain the project.
 
-For more information, make sure to check out this post on [how to write a good README.md file](https://devdojo.com/bobbyiliev/quick-tips-for-writing-a-good-readme-file).
-
-## GitHub Stars
-
-Let's start by answering the question why do we star a repository?
-
-Firstly people star a repository for later use or maybe just to keep track of it. I would basically star a repository because I might be needing it for later use.
-
-For instance repository like the [introduction-to-git-and-github-ebook](https://github.com/bobbyiliev/introduction-to-git-and-github-ebook) is essential because you might get stuck on Git as a beginner and you can just simply refer to it easily.
-
-And secondly its used to show support to the creator and the maintainers of the repository.
-
-So lets use this eBook [introduction-to-git-and-github-ebook](https://github.com/bobbyiliev/introduction-to-git-and-github-ebook) as an example to actually star a repository.
-
-You have visit GitHub and find the [introduction-to-git-and-github-ebook](https://github.com/bobbyiliev/introduction-to-git-and-github-ebook) reposotory via the search, or access the repository directly at: 
+To star a repository, open it on GitHub and click the **Star** button at the top right of the page. For example, open the repository of this book:
 
 [https://github.com/bobbyiliev/introduction-to-git-and-github-ebook](https://github.com/bobbyiliev/introduction-to-git-and-github-ebook)
 
-![Github repository example](https://user-images.githubusercontent.com/53145644/136269043-0a36d5a8-cc0b-4793-808e-ae9c6318e899.PNG)
+![GitHub Star button](https://user-images.githubusercontent.com/53145644/136269993-95e3909b-dc9e-4ff0-91b9-470c991cf66f.PNG)
 
-Now while you are on the repository page on GitHub, at the top of the page where the `USERNAME/THE REPOSITORY NAME` lies, you will find some couple of icon:
-
-![TopBar](https://user-images.githubusercontent.com/53145644/136269993-95e3909b-dc9e-4ff0-91b9-470c991cf66f.PNG)
-
-Click on the star icon and you have successfuly starred the project.
-
-Whenever you like a project and want to suport the creator, make sure to click star the repository! Just like you would enjoy a video on YouTube and hit the like button.
+When you find a project useful, a star is a quick way to say thanks to its authors. In the next chapter, you will create your first local Git project.

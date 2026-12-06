@@ -1,54 +1,58 @@
 # Installing Git
 
-In order for you to be able to use Git on your local machine, you would need to install it.
+To use Git on your computer, you first need to install it. Follow the steps for your operating system below.
 
-Depending on the operating system that you are using, you can follow the steps here.
+## Install Git on Linux
 
-### Install Git on Linux
+Many Linux distributions come with Git already installed. If yours does not, install it with your package manager:
 
-With most Linux distributions, the Git command-line tool comes installed out of the box.
-
-If this is not the case for you, you can install Git with the following command:
-
-* On RHEL Linux:
+* On Debian and Ubuntu:
 
 ```bash
-sudo dnf install git-all
+sudo apt update
+sudo apt install git
 ```
 
-* On Debian based distributions including Ubuntu:
+* On Fedora, RHEL, and similar distributions:
 
 ```bash
-sudo apt install git-all
+sudo dnf install git
 ```
 
-### Install Git on Mac
+## Install Git on macOS
 
-If you are using Mac, Git should be available out of the box as well. However, if this is not the case, there are 2 main ways of installing Git on your Mac:
+There are two main ways to install Git on a Mac:
 
-* Using Homebrew: in case that you are using Homebrew, you can open your terminal and run the following:
+* **Xcode Command Line Tools**: open the Terminal app and run `git --version`. If Git is not installed yet, macOS offers to install the Xcode Command Line Tools, which include Git. Click **Install** and wait for it to finish.
+
+* **Homebrew**: if you use [Homebrew](https://brew.sh/), run the following command. Homebrew usually has a newer version of Git than the one from Apple.
 
 ```bash
 brew install git
 ```
 
-* Git installer: Alternatively, you could use the following installer:
+## Install Git on Windows
 
-[git-osx-installer](https://sourceforge.net/projects/git-osx-installer/)
+Download **Git for Windows** from the official website:
 
-I would personally stick to Homebrew.
+[Install Git on Windows](https://git-scm.com/downloads/win)
 
-### Install Git on Windows
+The installer includes:
 
-If you have a Windows PC, you can follow the steps on how to install Git on Windows here:
+* **Git Bash**, a terminal where you can run Git and the shell commands from this book
+* **Git Credential Manager**, which stores your GitHub login so you do not have to type it every time
 
-[Install Git on Windows](https://git-scm.com/download/win)
+The default options in the installer are fine for most people.
 
-During the installation, make sure to choose the Git Bash option, as this would provide you with a Git Bash terminal which you will use while following along.
+You can also install Git from the command line with `winget`, the package manager that comes with Windows:
 
-### Check Git version
+```bash
+winget install --id Git.Git -e
+```
 
-Once you have installed Git, in order to check the version of Git that you have installed on your machine, you could use the following command:
+## Check your Git version
+
+After the installation, open a new terminal (Git Bash on Windows) and check which version of Git you have:
 
 ```bash
 git --version
@@ -56,8 +60,10 @@ git --version
 
 Example output:
 
-```bash
-git version 2.25.1
+```text
+git version 2.56.1
 ```
 
-In my case, I have Git 2.25.1 installed on my laptop.
+Your version number may be different. Any version from 2.40 or newer works for everything in this book.
+
+Now that Git is installed, the next chapter covers a few basic shell commands that you will use together with Git.

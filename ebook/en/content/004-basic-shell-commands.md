@@ -1,44 +1,12 @@
 # Basic Shell Commands
 
-As throughout this eBook, we will be using mainly Git via the command line. It is important to know basic shell commands so that you could find your way around the terminal.
+In this book you will use Git from the command line. To find your way around the terminal, you need a few basic shell commands. This chapter covers the ones you will use most.
 
-So before we get started, let's go over a few basic shell commands!
+> Note: These commands work on Linux and macOS. On Windows, use **Git Bash**, which comes with Git for Windows. The old Windows Command Prompt (CMD) uses different commands, for example `dir` instead of `ls`.
 
-### The `ls` command
+## The `pwd` command
 
-The `ls` command allows you to list the contents of a folder/directory. All that you need to do in order to run the command is to open a terminal and run the following:
-
-```bash
-ls
-```
-
-The output will show you all of the files and folders that are located in your current directory. In my case, starting from the root directory of this project, the output is the following:
-
-```
-CONTRIBUTING.md LICENSE README.md ebook index.html
-```
-
-From the output, we can see that `CONTRIBUTING.md`,  `LICENSE`, `README.md`, `index.html` are files, while `ebook` is a subdirectory/subfolder.
-
-For more information about the `ls` command, make sure to check out this page [here](https://devdojo.com/tnylea/ls-command?ref=bobbyiliev).
-
-> Note: This will work on a Linux/UNIX based systems. If you are on Windows and if you are using the built-in CMD, you would have to use the `dir` command.
-
-### The `cd` command
-
-The `cd` command stands for `Change Directory` and allows you to navigate through the filesystem of your computer or server. Let's say that I wanted to go inside the `ebook` directory from the output above. What I would need to do is to run the `cd` command followed by the directory that I want to access:
-
-```bash
-cd ebook
-```
-
-If I wanted to go back one level up, I would use the `cd ..` command. After doing so, I should be one level up from the `ebook` directory and back in the root directory of my project.
-
-### The `pwd` command
-
-The `pwd` command stands for `Print Working Directory` which essentially means that when you run the command, it will show you the current directory that you are in.
-
-Let's take the example from above. If I run the `pwd` command, I would get the full path to the folder that I'm currently in:
+`pwd` stands for *print working directory*. It shows the full path of the folder you are in right now:
 
 ```bash
 pwd
@@ -46,64 +14,107 @@ pwd
 
 Output:
 
-```
-/home/bobby/introduction-to-git
+```text
+/home/alex
 ```
 
-Then I could use the `cd` command and access the `ebook` directory:
+When you open a new terminal, you usually start in your home directory.
+
+## The `ls` command
+
+The `ls` command lists the files and folders in the current directory:
 
 ```bash
-cd ebook
+ls
 ```
 
-And finally, if I was to run the `pwd` command again, I would see the following output:
+Output:
 
+```text
+Documents
+Downloads
 ```
-/home/bobby/introduction-to-git/ebook
-```
 
-Essentially what happened was that thanks to the `pwd` command, I was able to see that I'm at the `/home/bobby/introduction-to-git` directory and then after accessing the `ebook` directory, again by using `pwd` I was able to see that my new current directory is `/home/bobby/introduction-to-git/ebook`.
-
-### The `rm` command
-
-The `rm` command stands for `remove` and allows you to delete files and folders. Let's say that I wanted to delete the `README.md` file, what I would have to do is run the following command:
+Files and folders whose names start with a dot, such as `.git`, are hidden. To see them as well, add the `-a` flag:
 
 ```bash
-rm README.md
+ls -a
 ```
 
-In case that I had to delete a folder/directory, I would need to specify the `-r` flag:
+For more information about the `ls` command, see [this tutorial](https://devdojo.com/tnylea/ls-command).
+
+## The `mkdir` command
+
+`mkdir` stands for *make directory*. It creates a new, empty folder. To create a folder called `practice`, run:
 
 ```bash
-rm -r ebook
+mkdir practice
 ```
 
-> Note: keep in mind that the `rm` command would completely delete the files and folders, and the action is irreversible, meaning that you can't get them back.
+If you run `ls` again, the new folder is in the list:
 
-### The `mkdir` command
-The `mkdir` command stands for `make directory` and is used for creating one or more new directories.  All you need to do in order to create a new directory using this command is to open a terminal, `cd` into desired location and run the following:
+```text
+Documents
+Downloads
+practice
+```
+
+You can create several folders at once by listing their names one after the other, for example `mkdir docs images`.
+
+## The `cd` command
+
+`cd` stands for *change directory*. It moves you into another folder. To go into the `practice` folder, run `cd` followed by the folder name:
 
 ```bash
-mkdir My_New_Directory
+cd practice
 ```
 
-The above command will create a new, empty directory called `My_New_Directory`.
+If you run `pwd` now, you will see the new path:
 
-You can also create serveral new directories by placing the names of desired directories after each other:
+```text
+/home/alex/practice
+```
+
+To go one level up, back to the parent folder, use `cd ..`:
 
 ```bash
-mkdir My_New_Directory My_Another_New_Directory
+cd ..
 ```
 
-### The `touch` command
+Running `cd` with no folder name takes you back to your home directory.
 
-The `touch` command is used to update timestamps on files.  A useful feature of the touch command is that it will create an empty file.  This is useful if you want to create file in your directory that doesn't currently exist: 
+## The `touch` command
+
+The `touch` command creates a new, empty file if the file does not exist yet. (If the file already exists, it only updates the file's timestamp.)
 
 ```bash
-touch README.md
+touch notes.txt
 ```
-The above will create a new, empty file with the name README.md 
 
-One thing that you need to keep in mind is that all shell commands are case sensitive, so if you type `LS` it would not work.
+The command above creates an empty file called `notes.txt` in the current directory.
 
-With that, now you know some basic shell commands which will be beneficial for your day-to-day activities.
+## The `rm` command
+
+`rm` stands for *remove*. It deletes files. To delete the `notes.txt` file, run:
+
+```bash
+rm notes.txt
+```
+
+To delete a folder and everything inside it, add the `-r` flag:
+
+```bash
+rm -r practice
+```
+
+> Warning: `rm` deletes files and folders permanently. They do not go to the trash, and you cannot get them back.
+
+## Summary
+
+* `pwd` shows where you are.
+* `ls` lists files, and `ls -a` also shows hidden files.
+* `cd folder` moves into a folder, and `cd ..` moves one level up.
+* `mkdir` creates folders, and `touch` creates empty files.
+* `rm` deletes files, and `rm -r` deletes folders.
+
+Shell commands are case sensitive, so `LS` does not work, only `ls`. With these commands you are ready to set up Git in the next chapter.

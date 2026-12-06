@@ -1,37 +1,58 @@
-# Initializing a Git project
+# Initializing a Git Project
 
-If you are starting a new project or if you have an existing project which you would like to add to Git and then push to GitHub, you need to initialize a new Git project with the `git init` command.
+To track a project with Git, you first turn its folder into a Git repository with the `git init` command. You do this for a brand new project, and also for an existing project that is not in Git yet.
 
-To keep things simple, let's say that we want to start building a fresh new project. The first thing that I would usually do is to create a new folder where I would store my project files at. To do that, I can use the `mkdir` command followed by the name of the folder, which will create a new empty directory/folder:
+## Create a project folder
 
-```bash
-mkdir new-project
-```
-
-The above command will create a folder called `new-project`. Then as we learned in chapter 4, we can use the `cd` command to access the directory:
+In this book you will build a small project called `demo-repo`. Start by creating a new folder for it with the `mkdir` command:
 
 ```bash
-cd new-project
+mkdir demo-repo
 ```
 
-After that, by using the `ls` command, we will be able to verify that the directory is completely empty:
+Then, as you learned in the shell commands chapter, go into the folder with `cd`:
 
 ```bash
-ls -lah
+cd demo-repo
 ```
 
-Then with that, we are ready to initialize a new Git project:
+Use `ls -a` to check that the folder is empty:
+
+```bash
+ls -a
+```
+
+```text
+.
+..
+```
+
+The `.` and `..` entries stand for the current folder and its parent folder. They are always there.
+
+## Run `git init`
+
+Now turn the folder into a Git repository:
 
 ```bash
 git init
 ```
 
-You will get the following output:
+Output:
 
+```text
+Initialized empty Git repository in /home/alex/demo-repo/.git/
 ```
-Initialized empty Git repository in /home/devdojo/new-project/.git/
+
+The `git init` command creates the hidden `.git` folder that you saw in the configuration chapter. Run `ls -a` again and you will see it:
+
+```text
+.
+..
+.git
 ```
 
-As you can see, what the `git init` command does is to create a new `.git` folder which we already discussed in chapter 5.
+The new repository starts on the `main` branch, because you set `init.defaultBranch` to `main` earlier. If you skipped that step, Git prints a hint and names the branch `master`. You can rename it with `git branch -m main`.
 
-With that, you've successfully created a new empty Git project! Let's move to the next chapter, where you will learn how to use the `git status` command to check the current status of your repository.
+> Note: Run `git init` only once per project. To work on a project that already exists on GitHub, you use `git clone` instead, which is covered in a later chapter.
+
+You now have an empty Git repository. In the next chapter, you will add a file and check the state of your repository with the `git status` command.

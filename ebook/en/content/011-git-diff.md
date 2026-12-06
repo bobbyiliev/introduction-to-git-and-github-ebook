@@ -1,62 +1,87 @@
 # Git Diff
 
-As mentioned in the last chapter, the `git status` command gives us a great overview of the files that have changed, but it does not show us what the changes actually are.
+The `git status` command shows which files changed, but not what changed inside them. The `git diff` command shows the exact lines that you added or removed, so you can check your work before you commit.
 
-You can check the actual changes that were made with the `git diff` command. If we were to run the command in our repository, we would see the following output:
+## Seeing unstaged changes
 
+Add a line to the `README.md` file:
+
+```bash
+echo "This project is used to learn Git." >> README.md
 ```
+
+Then run:
+
+```bash
+git diff
+```
+
+```text
 diff --git a/README.md b/README.md
-index 9366068..2b14655 100644
+index 1007a51..c05507c 100644
 --- a/README.md
 +++ b/README.md
-@@ -1 +1,2 @@
+@@ -1,2 +1,3 @@
  # Demo Project
-+Git is awesome
+ Git helps you track changes.
++This project is used to learn Git.
 ```
 
-As we only changed the `README.md` file, Git is showing us the following:
+Rundown of the output:
 
-* `diff --git a/README.md b/README.md`: here git indicates that it shows the changes made to the `README.md` file since the last commit compared to the current version of the file.
-* `@@ -1 +1,2 @@`: here git indicates that 1 new line was added
-* `+Git is awesome`: here, the important part is the `+`, which indicates that this is a new line that was added. In case that we remove a line, you would see a `-` sign instead.
+* `diff --git a/README.md b/README.md`: the file that changed. `a/` is the old version and `b/` is the new version.
+* `@@ -1,2 +1,3 @@`: where the change is. In the old version, the part shown starts at line 1 and has 2 lines. In the new version, it starts at line 1 and has 3 lines.
+* `+This project is used to learn Git.`: a line that starts with `+` was added. A line that starts with `-` was removed. Lines with no sign are unchanged and only shown for context.
 
-In our case, as we only added 1 new line to the file, Git indicates that only 1 file was changed and that only 1 new line was added.
+If the output is long, Git shows it in a pager. Use the arrow keys to scroll and press `q` to exit.
 
-Next, let's go ahead and stage that change and commit it with the comments that we've learned from the previous chapters!
+## Seeing staged changes
 
-* Stage the changed file:
+`git diff` only shows changes that are not staged yet. Stage the file:
 
 ```bash
 git add README.md
 ```
 
-* Then again run `git status` to check the current status:
+Now `git diff` prints nothing, because all your changes are staged. To see the staged changes, the ones that go into your next commit, use:
 
 ```bash
-git status
+git diff --staged
 ```
 
-The output would look like this, indicating that there is 1 modified file:
+This shows the same diff as before. Use `git diff HEAD` to see all changes since your last commit, staged and unstaged together.
 
-```
-On branch main
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-        modified:   README.md
-```
+## Seeing a summary
 
-* Commit the changes:
+To see only which files changed and how many lines, add `--stat`:
 
 ```bash
-git commit -m "Update README.md"
+git diff --staged --stat
 ```
 
-Finally, if you run `git status` again you will see that there are no changes to be committed.
+```text
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+```
 
-I always run `git status` and `git diff` before making any commits, just so that I'm sure what has changed.
+## Comparing branches
 
-> Note 1 : `git diff --staged` will only show the changes to the file in "staged" area.
+You can also compare two branches. This shows the difference between the latest commit on `main` and the latest commit on `newFeature`:
 
-> Note 2 : `git diff HEAD` will show all changes to tracked files(file in last snapshot), if you have all the changes staged for commit then both the commands give same output.
+```bash
+git diff main..newFeature
+```
 
-In some cases, you would like to see a list of the previous commits. We will learn how to do that in the next chapter.
+You will learn about branches in a later chapter.
+
+## Committing the change
+
+Commit the staged change:
+
+```bash
+git commit -m "Explain the purpose of the project"
+```
+
+Run `git status` and `git diff` before every commit. They show you exactly what you are about to save, so that no change goes in by mistake.
+
+In the next chapter, you will learn how to see the list of your previous commits.

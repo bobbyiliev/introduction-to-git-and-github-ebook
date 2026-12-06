@@ -1,49 +1,85 @@
 # Git Push
 
-Then finally, once you've made all of your changes, staged them with the `git add .` command, and committed the changes with the `git commit` command, you must push the committed changes from your local repository to your remote GitHub repository. This ensures that the remote repository is brought up-to-date with your local repository.
+Your commits are saved only on your computer until you push them. The `git push` command sends your local commits to a remote repository on GitHub, so that they are backed up and other people can see them.
 
-## Creating and Linking a Remote Repository
+## Linking your project to GitHub
 
-Before you can push to your remote GitHub repository, you need to first create your remote repository via GitHub as per Chapter 6.
+First, create an empty repository called `demo-repo` on GitHub, as shown in the "Introduction to GitHub" chapter.
 
-Once you have your remote GitHub repository ready, you can add it to your local project with the following command:
+Then connect your local project to it. A remote is a name for the URL of another copy of your repository. By convention, the main remote is called `origin`.
 
-```bash
-git remote add origin git@github.com:your_username/your_repo_name.git
-```
-
-> Note: Make sure to change the `your_username` and `your_repo_name` details accordingly.
-
-This is how you can link your local Git project with your remote GitHub repository.
-
-If you've read the previous chapter, you will most likely notice we are using SSH as the authentication method.
-
-However, if you did not follow the steps from the previous chapter, you can use HTTPS rather than SSH:
+If you set up an SSH key in the "Authenticating with GitHub" chapter, use the SSH URL:
 
 ```bash
-git remote add origin https://github.com/your_username/your_repo_name.git
+git remote add origin git@github.com:your_username/demo-repo.git
 ```
 
-To verify your remote repository, you can run the following command:
+If you use HTTPS, use the HTTPS URL instead:
+
+```bash
+git remote add origin https://github.com/your_username/demo-repo.git
+```
+
+> Note: Change `your_username` to your GitHub username. You can copy both URLs from the green **Code** button on your repository page.
+
+To check which remote is set, run:
 
 ```bash
 git remote -v
 ```
 
-## Pushing Commits
+```text
+origin  git@github.com:your_username/demo-repo.git (fetch)
+origin  git@github.com:your_username/demo-repo.git (push)
+```
 
-To push your committed changes to the linked remote repository, you can use the `git push` command:
+If you added the wrong URL, change it with `git remote set-url origin NEW_URL`.
+
+## Pushing your commits
+
+Push your `main` branch to GitHub:
 
 ```bash
 git push -u origin main
 ```
-> Note: In this command, `-u origin main` tells Git to set the main branch of the remote repository as the upstream branch within the `git push` command. This is the best practice when using Git as it allows the `git push` and `git pull` commands to work as intended. Alternatively, you can use `--set-upstream origin main` for this as well. 
 
-If you are using SSH with your SSH key uploaded to GitHub, the push command will not ask you for a password and will push your changes to GitHub straight away. 
-
-In case that you did not run the `git remote add` command as outlined in earlier in this chapter, you will receive the following error:
-
+```text
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (12/12), 1000 bytes | 1000.00 KiB/s, done.
+Total 12 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To github.com:your_username/demo-repo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
 ```
+
+Rundown of the command:
+
+* `origin`: the remote to push to.
+* `main`: the branch to push.
+* `-u` (short for `--set-upstream`): links your local `main` branch to `main` on `origin`. You only need it the first time. After that, `git push` and `git pull` with no other arguments know where to go.
+
+Git uses the login method that you set up in the "Authenticating with GitHub" chapter. With SSH, Git uses your SSH key. With HTTPS, Git uses a personal access token or the login that Git Credential Manager or `gh auth login` saved for you. GitHub does not accept your account password here.
+
+From now on, push new commits with:
+
+```bash
+git push
+```
+
+## Checking your repository on GitHub
+
+Open `https://github.com/your_username/demo-repo` in your browser. You will see your `README.md` file and the other files you pushed. Click the commits link above the file list to see your commit history, the same list that `git log` shows.
+
+## Common errors
+
+### No remote
+
+If you run `git push -u origin main` before you add the remote, you get this error:
+
+```text
 fatal: 'origin' does not appear to be a git repository
 fatal: Could not read from remote repository.
 
@@ -51,14 +87,38 @@ Please make sure you have the correct access rights
 and the repository exists.
 ```
 
-This would mean that you've not added your GitHub repository as the remote repository. This is why we run the `git remote add` command to create that connection between your local repository and the remote GitHub repository.
+Add the remote with `git remote add` as shown above, then push again. If you got the project with `git clone`, the `origin` remote is already set.
 
-Note that the connection would be in place if you used the `git clone` command to clone an existing repository from GitHub to your local machine. We will go through the `git pull` command in the next few chapters as well.
+### No upstream branch
 
-## Checking the Remote Repository
+If you run `git push` with no arguments the first time, Git does not know where to push:
 
-After running the `git push` command, you can head over to your GitHub project and you will be able to see the commits that you've made locally present in remote repository on GitHub. If you were to click on the `commits` link, you would be able to see all commits just as if you were to run the `git log` command:
+```text
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
 
-![GitHub commits](https://user-images.githubusercontent.com/21223421/111459731-c1cd6280-8723-11eb-996f-5982879f811b.png)
+    git push --set-upstream origin main
+```
 
-Now that you know how to push your latest changes from your local Git project to your GitHub repository, it's time to learn how to pull the latest changes from GitHub to your local project.
+Run `git push -u origin main` once to fix this.
+
+### The remote has new commits
+
+If someone else pushed to the same branch, or you changed a file on the GitHub website, your push is rejected:
+
+```text
+To github.com:your_username/demo-repo.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'github.com:your_username/demo-repo.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+Git protects the commits on GitHub that you do not have yet. Get them first with `git pull`, which you will learn in the next chapter, and then push again.
+
+> Warning: You may see advice to fix this with `git push --force`. A force push replaces the branch on GitHub with your local branch and can delete other people's commits. Do not use it on shared branches. If you ever need to force push, for example on your own branch after a rebase, use `git push --force-with-lease`. It refuses to push if the remote has commits that you have not seen.
+
+Now that your commits are on GitHub, the next step is to get new changes from GitHub to your computer with `git pull`.

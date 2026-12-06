@@ -1,10 +1,18 @@
 # Git Status
 
-Whenever you make changes to your Git project, you would want to verify what has changed before making a commit or before pushing your changes to GitHub, for example.
+Before you commit or push, you want to know what has changed in your project. The `git status` command shows you which files are new, which are modified, and which are ready to be committed.
 
-To check the current status of your project, you can use the `git status` command. If you run the `git status` command in the same directory where you initialized your Git project from the last chapter, you will see the following output:
+## Checking a new repository
 
+Go to the `demo-repo` folder that you created in the last chapter and run:
+
+```bash
+git status
 ```
+
+As this is a new repository, there are no commits and no files yet:
+
+```text
 On branch main
 
 No commits yet
@@ -12,23 +20,44 @@ No commits yet
 nothing to commit (create/copy files and use "git add" to track)
 ```
 
-As this is a fresh new repository, there are no commits and no changes yet. So let's go ahead and create a `README.md` file with some generic content. We can run the following command to do so:
+## Seeing an untracked file
+
+Create a `README.md` file with a title in it:
 
 ```bash
-echo "# Demo Project" >> README.md
+echo "# Demo Project" > README.md
 ```
 
-What this would do is to output the `# Demo Project` and store it in the `README.md` file.
+This writes the text `# Demo Project` to a new file called `README.md`. Run `git status` again:
 
-If you run `git status` again, you will then see the following output:
-
+```bash
+git status
 ```
+
+```text
+On branch main
+
+No commits yet
+
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
         README.md
+
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-As you can see, Git is detecting that there is 1 new file that is not tracked at the moment called `README.md`, which we just created. And already, Git is prompting us to use the `git add` command to start tracking the file. We will learn more about the `git add` command in the next chapter!
+Git sees the new `README.md` file, but it does not track it yet. An untracked file is a file that Git has never been told to save. Git also tells you the next step: use `git add` to start tracking the file.
 
-We are going to be using the `git status` command throughout the next few chapters a lot! This is particularly helpful, especially when you've modified a lot of files and you want to check the current status and see all of the modified, updated, or deleted files.
+## The three states of a file
+
+The `git status` output groups your files into sections. You will see these often:
+
+* **Untracked files**: new files that Git does not track yet.
+* **Changes not staged for commit**: tracked files that you changed, but did not add with `git add` yet.
+* **Changes to be committed**: files that you added with `git add`. They go into the next commit.
+
+Each section also prints a hint with the command you can run next. Read these hints. They often tell you what to do next.
+
+If you prefer a shorter view, use `git status -s`. It prints one line per file, for example `?? README.md` for an untracked file.
+
+You will use `git status` a lot in the next chapters. Run it whenever you are not sure what state your project is in. In the next chapter, you will learn how to track the file with `git add`.

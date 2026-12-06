@@ -1,29 +1,53 @@
 # Git Workflow
 
-Now that you know the basic commands, let's put it all together and go through a basic Git workflow.
+You now know the main Git commands. This chapter puts them together into the workflow that most teams use every day: each change goes on its own branch and reaches `main` through a pull request.
 
-Usually, the workflow looks something like this:
+## The everyday steps
 
-* First, you clone an existing project with the `git clone` command, or if you are starting a new project, you initialize it with the `git init` command.
+1. Start from an up-to-date `main` branch. Clone the repository with `git clone` the first time, or `git init` for a new project. After that, update it with:
 
-* After that, before starting with your code changes, it's best to create a new Git branch where you would work on. You can do that with the `git checkout -b YOUR_BRANCH_NAME` command.
+    ```bash
+    git switch main
+    git pull
+    ```
 
-* Once you have your branch ready, you would start making the changes to your code.
+2. Create a branch for your change:
 
-* Then, once you are ready with the changes, you need to stage them with the `git add` command.
+    ```bash
+    git switch -c newFeature
+    ```
 
-* Then, to commit/save the changes to your local Git repository, you need to run the `git commit` command and provide a descriptive commit message.
+3. Make your changes, for example add a `feature1.html` file.
 
-* To push your local changes to your remote GitHub project, you would use the `git push origin YOUR_BRANCH_NAME` command
+4. Stage and commit the changes with a clear message:
 
-* Finally, once you've pushed your changes, you would need to submit a pull request (PR) from your branch to the main branch of the repository.
+    ```bash
+    git add feature1.html
+    git commit -m "Add feature1 page"
+    ```
 
-* It is considered good practice to add a couple of people as reviewers and ask them to review the changes.
+5. Push the branch to GitHub:
 
-* Finally, once the changes have been approved, the PR would get merged into the main branch taking all of your changes from your branch into the main branch.
+    ```bash
+    git push -u origin newFeature
+    ```
 
-The overall process will look like this:
+6. Open a pull request from `newFeature` to `main` on GitHub.
 
-![Git Workflow](https://imgur.com/fosS9En.png)
+7. Wait for the review and the checks. Teammates read your changes and leave comments, and automated checks (for example GitHub Actions) run your tests. If something needs to change, commit and push again to the same branch. The pull request updates by itself.
 
-My advice is to create a new repository and go over this process a few times until you feel completely comfortable with all of the commands.
+8. Merge the pull request when it is approved and the checks pass.
+
+9. Delete the branch on GitHub (there is a button on the merged pull request) and on your computer:
+
+    ```bash
+    git switch main
+    git pull
+    git branch -d newFeature
+    ```
+
+Then start again from step 2 for the next change.
+
+Older guides use `git checkout -b newFeature` in step 2. It still works and does the same thing as `git switch -c newFeature`.
+
+Practice this flow a few times in your `demo-repo` until the commands feel familiar. The next chapter looks closer at pull requests.

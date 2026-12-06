@@ -1,39 +1,73 @@
 # Git Clone
 
-More often than not, rather than starting a new project from scratch, you would either join a company and start working on an existing project, or you would contribute to an already established open source project. So in this case, in order to get the repository from GitHub to your local machine, you would need to use the `git clone` command.
+Often you do not start a project from scratch. You join a team that already has a repository, you contribute to an open source project, or you want your own repository on a new computer. The `git clone` command downloads a full copy of a repository from GitHub to your computer, with all of its files and history.
 
-The most straightforward way to clone your GitHub repository is to first visit the repository in your browser, and then click on the green `Code` button and choose the method that you want to use to clone the repository:
+## Get the repository URL
+
+Open the repository on GitHub and click the green `Code` button. In the `Local` tab, choose how you want to clone the repository and copy the URL:
 
 ![Git Clone a Repository](https://user-images.githubusercontent.com/21223421/111689082-3ee7fd00-8834-11eb-966a-d8a3c9e8736e.png)
 
-In my case, I would go for the SSH method as I already have my SSH keys configured as per chapter 14. 
+There are two main types of URL:
 
-As I am cloning this repository [here](https://github.com/bobbyiliev/introduction-to-bash-scripting), the URL would look like this:
+* **HTTPS**, for example `https://github.com/your_username/demo-repo.git`. This works on any network. You can clone a public repository without logging in. To push, you need a personal access token, Git Credential Manager, or the GitHub CLI (`gh auth login`). GitHub does not accept your account password for Git.
+* **SSH**, for example `git@github.com:your_username/demo-repo.git`. This uses the SSH key that you added to GitHub in chapter 14, so you do not need to type a token.
 
-```
-git@github.com:bobbyiliev/introduction-to-bash-scripting.git
-```
+Use the type that matches how you set up access to GitHub. The examples in this chapter use SSH.
 
-Once you have this in my clipboard, head back to your terminal, go to a directory where you would like to clone the repository to and then run the following command:
+## Clone the repository
+
+Go to the folder where you keep your projects and run `git clone` with the URL:
 
 ```bash
-git clone git@github.com:bobbyiliev/introduction-to-bash-scripting.git
+git clone git@github.com:your_username/demo-repo.git
 ```
 
-The output that you would get will look like this:
+The output looks like this:
 
+```text
+Cloning into 'demo-repo'...
+remote: Enumerating objects: 6, done.
+remote: Counting objects: 100% (6/6), done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 6 (delta 0), reused 6 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (6/6), done.
 ```
-Cloning into 'introduction-to-bash-scripting'...
-remote: Enumerating objects: 21, done.
-remote: Counting objects: 100% (21/21), done.
-remote: Compressing objects: 100% (16/16), done.
-remote: Total 215 (delta 7), reused 14 (delta 4), pack-reused 194
-Receiving objects: 100% (215/215), 3.08 MiB | 5.38 MiB/s, done.
-Resolving deltas: 100% (114/114), done.
+
+Git creates a `demo-repo` folder, downloads the repository into it, and switches to the default branch, usually `main`. It also saves the URL as a remote called `origin`, so `git pull` and `git push` know where to go. You can check this with `git remote -v`:
+
+```bash
+cd demo-repo
+git remote -v
 ```
 
-Essentially what the `git clone` command does is to more or less download the repository from GitHub to your local folder.
+```text
+origin	git@github.com:your_username/demo-repo.git (fetch)
+origin	git@github.com:your_username/demo-repo.git (push)
+```
 
-Now you can start making the changes to the project by creating a new branch, writing some code, and finally committing and pushing your changes!
+## Clone into a different folder
 
-One important thing to keep in mind is that in case that you are not the maintainer of the repository and do not have the right to push to the repository, you would need to first fork the original repository and then clone the forked repository from your account. In the next chapter, we will go through the full process of forking a repository!
+By default, the folder gets the name of the repository. To use another name, add it at the end of the command:
+
+```bash
+git clone git@github.com:your_username/demo-repo.git my-demo
+```
+
+```text
+Cloning into 'my-demo'...
+```
+
+## Shallow clone
+
+Some repositories have a very long history. If you only need the latest version of the files, you can download only the last commit with `--depth 1`:
+
+```bash
+git clone --depth 1 https://github.com/cli/cli.git
+```
+
+This is faster and uses less disk space, but `git log` shows only one commit. If you need the full history later, run `git fetch --unshallow` inside the folder.
+
+You can also clone with the GitHub CLI using `gh repo clone your_username/demo-repo`. You will learn more about it in the GitHub CLI chapter.
+
+After you clone a repository, you can create a branch, make your changes, commit them and push them. If you do not have permission to push to the repository, for example in an open source project, you need to fork it first and clone your fork. The next chapter shows how.

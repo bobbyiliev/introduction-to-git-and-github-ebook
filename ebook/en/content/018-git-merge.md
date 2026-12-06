@@ -1,129 +1,156 @@
 # Git Merge
 
-Once the developers are ready with their changes, they can merge their feature branches into the main branch and make those features live on the website.
+When the work on a branch is ready, you merge it into the main branch. Merging takes the commits from one branch and adds them to another, so the new feature becomes part of the main code.
 
 ![Merge changes to the main branch](https://user-images.githubusercontent.com/21223421/111697237-fd5c4f80-883d-11eb-9506-4347ba482250.png)
 
-If you followed the steps from the previous chapter, then your `newFeature` branch is now ahead of the main branch with 1 commit. So in order to get that new changes over to the main branch, we need to merge the `newFeature` branch into our `main` branch.
+If you followed the previous chapter, your `newFeature` branch is 1 commit ahead of `main`. To get that change into `main`, you merge `newFeature` into `main`.
 
-### Merging a branch
+## Merging a branch
 
-You can do that by following these steps:
-
-* First switch to your `main` branch:
+First, switch to the branch that should receive the changes. In this case, that is `main`:
 
 ```bash
-git checkout main
+git switch main
 ```
 
-* After that, in order to merge your `newFeature` branch and the changes that we created in the last chapter, run the following `git merge` command:
+Before you merge, you can check what will change with `git diff`:
+
+```bash
+git diff main newFeature
+```
+
+Then merge the `newFeature` branch:
 
 ```bash
 git merge newFeature
 ```
 
-Output:
-
-```
-Updating ab1007b..a281d25
+```text
+Updating 9539799..1ad3197
 Fast-forward
  feature1.html | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 feature1.html
 ```
 
-As you were on the `main` branch when you ran the `git merge` command, Git will take all of the commits from that branch and merge them into the `main` branch.
+Run `ls` and you will see the `feature1.html` file on `main`. Run `git log` and you will see the commit from the `newFeature` branch.
 
-Now, if you run the `ls` command, you will be able to see the new `feature1.html` file, and if you check the commit history with the `git log` command, you will see the commit from the `newFeature` branch present on your `main` branch.
+## Fast-forward and merge commits
 
-Before doing the merge, you could again use the `git diff` command to check the differences between your current branch and the branch that you want to merge. For example, if you are currently on the `main` branch, you could use the following:
+Git can merge in two ways, depending on the history of the two branches.
 
-```bash
-git diff newFeature
-```
+**Fast-forward.** The merge above says `Fast-forward`. Nobody added commits to `main` after you created `newFeature`, so Git only had to move `main` forward to the last commit of `newFeature`. No new commit was created.
 
-In this case, the merge went through smoothly as there were no merge conflicts. However, if you are working on a real project with multiple people making changes, there might be some merge conflicts. Essentially this happens when changes are made to the same line of a file, or when one developer edits a file on one branch and another developer deletes the same file.
-
-### Resolving conflicts
-
-Let's simulate a conflict. To do so, create a new branch:
+**Merge commit.** If both branches have new commits, Git cannot move `main` forward. Instead, it creates a new commit that joins the two branches. For example, create a `footer` branch with one commit, then add a different commit to `main`:
 
 ```bash
-git checkout -b conflictDemo
+git switch -c footer
+echo "<footer>Demo footer</footer>" > footer.html
+git add footer.html
+git commit -m "Add footer"
+git switch main
+echo "A demo project." >> README.md
+git commit -am "Update README"
 ```
 
-Then edit the `feature1.html` file:
+Now merge `footer` into `main`:
+
+```bash
+git merge footer
+```
+
+Git opens your editor with a default commit message, `Merge branch 'footer'`. Save and close the file to finish the merge.
+
+```text
+Merge made by the 'ort' strategy.
+ footer.html | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 footer.html
+```
+
+The `--graph` flag of `git log` shows how the two branches came together:
+
+```bash
+git log --oneline --graph
+```
+
+```text
+*   e65b5ea Merge branch 'footer'
+|\
+| * 8f4a82f Add footer
+* | 89664a8 Update README
+|/
+* 1ad3197 Add feature1.html
+* 9539799 Initial commit
+```
+
+## Resolving conflicts
+
+The merges above went through without problems. In a real project with many people, you will sometimes get a merge conflict. A conflict happens when two branches change the same lines of a file, or when one branch edits a file that the other branch deletes. Git cannot decide which version is correct, so it asks you.
+
+To see a conflict, create a new branch:
+
+```bash
+git switch -c conflictDemo
+```
+
+Add a line to the end of the `feature1.html` file. The double greater-than sign `>>` adds the text to the end of the file instead of replacing it:
 
 ```bash
 echo "<p>Conflict Demo</p>" >> feature1.html
 ```
 
-The command above will echo out the `<p>Conflict Demo</p>` string, and thanks to the double grater sign `>>`, the string will be added to the bottom of the `feature1.html` file. You can check the content of the file with the `cat` command:
-
-```bash
-cat feature1.html
-```
-
-Output:
-
-```
-<h1>My First Feature Branch</h1>
-<p>Conflict Demo</p>
-```
-
-You can again run `git status` and `git diff` to check what exactly has been modified before committing.
-
-After that, go ahead and commit the change:
+Commit the change:
 
 ```bash
 git commit -am "Conflict Demo 1"
 ```
 
-Note that we did not run the `git add` command, but instead, we used the `-a` flag, which stands for `add`. You can do that for files that have been added to git and have just been modified. If you've added a new file, then you would have to stage it first with the `git add` command.
+The `-a` flag stages all files that Git already tracks before it commits, so you do not need a separate `git add`. For new files, you still need `git add`.
 
-Now go switch back to your `main` branch:
-
-```bash
-git checkout main
-```
-
-And now, if you check the `feature1.html` file, it will only have the `<h1>My First Feature Branch</h1>` line as the change that we made is still only present on the `conflictDemo` branch.
-
-Now let's go ahead and make a change to the same file:
+Now switch back to `main` and add a different line to the end of the same file:
 
 ```bash
+git switch main
 echo "<p>Conflict: change on main branch</p>" >> feature1.html
-```
-
-Now we are adding again a line to the bottom of the `feature1.html` file with different content.
-
-Go ahead and stage this and commit the change:
-
-```bash
 git commit -am "Conflict on main"
 ```
 
-Now your `main` branch and the `conflictDemo` branch have changes to the same file, on the same line. So let's run the `git merge` command and see what happens:
+Both branches now changed the same part of `feature1.html`. Try to merge:
 
 ```bash
 git merge conflictDemo
 ```
 
-Output:
-
-```
+```text
 Auto-merging feature1.html
 CONFLICT (content): Merge conflict in feature1.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-As we can see from the output, the merge is failing as there were changes to the same file on the same line, so Git is unsure which is the correct change.
+Run `git status` to see which files have conflicts:
 
-As always, there are multiple ways to fix conflicts. Here we will go through one.
-
-Now if you were to check the content of the `feature1.html` file you will see the following output:
-
+```bash
+git status
 ```
+
+```text
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   feature1.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Open `feature1.html`, or print it with `cat feature1.html`:
+
+```text
 <h1>My First Feature Branch</h1>
 <<<<<<< HEAD
 <p>Conflict: change on main branch</p>
@@ -132,29 +159,60 @@ Now if you were to check the content of the `feature1.html` file you will see th
 >>>>>>> conflictDemo
 ```
 
-Initially, it could be a little bit overwhelming, but let's quickly review it:
+Git added conflict markers to the file:
 
-* `<<<<<<< HEAD`: this part here indicates the start of the changes on your current branch. In our case, the `<p>Conflict: change on main branch</p>` line is present on the `main` branch, which is also the branch that we've currently switched to.
-* `=======`: this line indicates where the changes from the current branch end and where the changes from the new branch are coming from. In our case, the change from the new branch is the `<p>Conflict Demo</p>` line.
-* `>>>>>>> conflictDemo`: this indicates the name of the branch that the changes are coming from.
+* `<<<<<<< HEAD`: the start of the version on your current branch, `main`.
+* `=======`: the end of your version and the start of the version from the other branch.
+* `>>>>>>> conflictDemo`: the end of the version from the `conflictDemo` branch.
 
-You can resolve the conflict by manually removing the lines that are not needed, so at the end, the file will look like this:
+To resolve the conflict, edit the file so that it has the content you want, and remove all the marker lines. In this example, keep both lines:
 
-```
+```text
 <h1>My First Feature Branch</h1>
 <p>Conflict: change on main branch</p>
+<p>Conflict Demo</p>
 ```
 
-In case that you are using an IDE like VS Code, for example, it will allow you to choose which changes to keep with a click of a button.
+Editors like VS Code highlight conflicts and show buttons to accept the current change, the incoming change, or both.
 
-After resolving the conflict, you will need to make another commit as the conflict is now resolved:
+Then stage the file to mark the conflict as resolved:
 
 ```bash
-git commit -am "Resolve merge conflict"
+git add feature1.html
+git status
 ```
 
-### Conclusion
+```text
+On branch main
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
 
-Git branches and merges allow you to work on a project together with other people. One important thing to keep in mind is to make sure that you pull the changes to your local `main` branch on a regular basis so that it does not get behind the remote one.
+Changes to be committed:
+	modified:   feature1.html
+```
 
-A few more commands which you might find useful once you feel comfortable with what we've covered so far are the `git rebase` command and the `git cherry-pick` command, which lets you pick which commits from a specific branch you would like to carry over to your current branch.
+Finish the merge with a commit:
+
+```bash
+git commit -m "Merge conflictDemo into main"
+```
+
+```text
+[main 75421cf] Merge conflictDemo into main
+```
+
+## Cancelling a merge
+
+If you start a merge and the conflicts are more than you expected, you can stop and go back to how things were before the merge:
+
+```bash
+git merge --abort
+```
+
+Your branch is back to its state before you ran `git merge`, and you can try again later.
+
+## Wrap-up
+
+Branches and merges let you work on a project together with other people. Pull the latest changes to your local `main` branch often, so that it does not fall behind the remote one and you get fewer conflicts.
+
+Later in this book, you will learn about `git rebase`, another way to bring changes from one branch into another.

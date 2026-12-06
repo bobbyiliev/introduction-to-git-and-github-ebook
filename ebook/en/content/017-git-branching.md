@@ -1,20 +1,14 @@
 # Git Branches
 
-So far, we have been working only on our Main branch, which is created by default when creating a new GitHub repository. In this chapter, you will learn more about Git Branches. Why you need them and how to work with them.
+So far, you have worked only on the `main` branch, which Git creates for you in a new repository. In this chapter, you will learn what branches are, why you need them, and how to create, switch, rename and delete them.
 
-The official definition of a Git branch from the git-scm.com website is the following:
+The Git documentation describes a branch as a lightweight, movable pointer to a commit. In practice, a branch lets you work on a new feature or a bug fix without affecting the `main` branch.
 
-> A branch in Git is simply a lightweight movable pointer to one of these commits.
+Each new feature or bug fix can live on its own branch. Once the change is ready and tested, you merge the branch into `main`. You will learn about merging in the next chapter.
 
-This might be a bit confusing in case that you are just getting started. So you could think of branches as a way to work on your project by adding a new feature of bug fixes without affecting the Main branch.
-
-That way, each new feature or bug fix that you are developing could live on a separate branch, and later on, once you are ready and have fully tested the changes, you can merge the new branch to your main branch. You will learn more about merging in the next chapter!
-
-If we look into the following illustration where we have a few branches, you can see that it looks like a tree, hence the term branching:
+The following illustration shows a few branches. It looks like a tree, which is where the term branching comes from:
 
 ![Git Branches](https://user-images.githubusercontent.com/21223421/111696461-03056580-883d-11eb-82c4-7f8d926629e6.png)
-
-Thanks to the multiple branches, you can have multiple people working on different features or fixes at the same time each one working on their own branch.
 
 The image shows 3 branches:
 
@@ -22,172 +16,211 @@ The image shows 3 branches:
 * New Branch 1
 * New Branch 2
 
-The main branch is the default branch that you are already familiar with. We can consider the other two branches as two new features that are being developed. One developer could be working on a new contact form for your web application on branch #1, and another developer could be working on a user registration form feature on branch #2.
+The main branch is the default branch that you already know. The other two branches are two new features in progress. One developer could be working on a contact form on branch 1, while another developer works on a registration form on branch 2.
 
-Thanks to the separate branches, both developers can work on the same project without getting into each others way.
+With separate branches, both developers can work on the same project at the same time without getting in each other's way.
 
-Next, let's go ahead and learn how to create new branches and see this in action!
+## Creating a new branch
 
-### Creating a new branch
-
-Let's start by creating a new branch called `newFeature`. In order to create the branch, you could use the following command:
+Make sure that you are in your `demo-repo` folder. To create a new branch called `newFeature` and switch to it, run:
 
 ```bash
-git branch newFeature
+git switch -c newFeature
 ```
 
-Now, in order to switch to that new branch, you would need to run the following command:
-
-```bash
-git checkout newFeature
-```
-
-> Note: You can use the `git checkout` command to switch between different branches.
-
-The above two commands could be combined into 1, so that you don't have to create the branch first and then switch to the new branch. You could use this command instead, which would do both:
-
-```bash
-git checkout -b newFeature
-```
-
-Once you run this command, you will see the following output:
-
-```
+```text
 Switched to a new branch 'newFeature'
 ```
 
-In order to check what branch you are currently on, you can use the following command:
+The `-c` flag stands for "create". Without it, `git switch` only switches to a branch that already exists. You can also create a branch without switching to it with `git branch newFeature`.
+
+To check which branch you are on, run:
 
 ```bash
 git branch
 ```
 
-Output:
-
-```
+```text
   main
 * newFeature
 ```
 
-We can tell that we have 2 branches: the `main` one and the `newFeature` one that we just created. The star before the `newFeature` branch name indicates that we are currently on the `newFeature` branch.
+There are 2 branches: `main` and `newFeature`. The star `*` marks the branch you are on.
 
-If you were to use the `git checkout` command to switch to the `main` branch:
+To switch back to the `main` branch, run:
 
 ```bash
-git checkout main
+git switch main
 ```
 
-And then run `git branch` again. You will see the following output indicating that you are now on the `main` branch:
+If you run `git branch` again, the star is now next to `main`:
 
-```
+```text
 * main
   newFeature
 ```
 
-### Making changes to the new branch
+## git switch and git checkout
 
-Now let's go ahead and make a change on the new feature branch. First switch to the branch with the `git checkout` command:
+Older guides and many answers online use `git checkout newFeature` and `git checkout -b newFeature`. These commands still work. The problem is that `git checkout` does many different things: it switches branches, but it also restores files and moves to old commits. To make this less confusing, Git added two commands with one job each: `git switch` for branches and `git restore` for files. This book uses `git switch`.
 
-```bash
-git checkout newFeature
-```
-
-> Note: we only need to add the `-b` argument when creating new branches
-
-Check that you've actually switched to the correct branch:
+A useful shortcut is the dash. It takes you back to the branch you were on before, so you can move between two branches without typing their names:
 
 ```bash
-git branch
+git switch -
 ```
 
-Output:
+## Making changes on the new branch
 
-```
-  main
-* newFeature
+Switch to the `newFeature` branch:
+
+```bash
+git switch newFeature
 ```
 
-Now let's create a new file with some demo content. You can do that with the following command:
+Create a new file with some demo content:
 
 ```bash
 echo "<h1>My First Feature Branch</h1>" > feature1.html
 ```
 
-The above will echo out the `<h1>My First Feature Branch</h1>` string and store it in a new file called `feature1.html`.
+This writes the `<h1>My First Feature Branch</h1>` string to a new file called `feature1.html`.
 
-After that, stage the file and commit the change:
+Stage the file and commit the change:
 
 ```bash
 git add feature1.html
 git commit -m "Add feature1.html"
 ```
 
-The new `feature1.html` file will only be present on the `newFeature` branch. If you were to switch to the `main` branch and run the `ls` command or check the `git log`, you will be able to see that the file is not there.
-
-You can check that by using the `git log` command:
-
-```bash
-git log
+```text
+[newFeature eb0cf72] Add feature1.html
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature1.html
 ```
 
-With that, we've used quite a bit of the commands that we've covered in the previous chapters!
-
-### Compare branches
-
-You can also compare two branches with the following commands.
-
-* Shows the commits on `branchA` that are not on `branchB`:
+The new `feature1.html` file exists only on the `newFeature` branch. Switch to `main` and list the files:
 
 ```bash
-git log BranchA..BranchB
+git switch main
+ls
 ```
 
-* Shows the difference of what is in `branchA` but not in `branchB`:
+```text
+README.md
+```
+
+The file is not there, and `git log` on `main` does not show the new commit. Run `git switch -` to go back to `newFeature`, and the file is back.
+
+## Comparing branches
+
+To see the commits that are on `newFeature` but not on `main`, use two dots:
 
 ```bash
-git diff BranchB...BranchA
+git log --oneline main..newFeature
 ```
 
-### Renaming a branch
+Read `main..newFeature` as "what `newFeature` has that `main` does not".
 
-In case that you've created a branch with the wrong name or if you think that the name could be improved as it is not descriptive enough, you can rename a branch by running the following command:
+```text
+eb0cf72 Add feature1.html
+```
+
+If you swap the names, `git log newFeature..main` shows the commits on `main` that are not on `newFeature`. In this case, there are none.
+
+To see the changes made on `newFeature` since it was created from `main`, use three dots with `git diff`:
 
 ```bash
-git branch -m wrong-branch-name correct-branch-name
+git diff main...newFeature
 ```
 
-If you want to rename your **current branch**, you could just run the following:
+```text
+diff --git a/feature1.html b/feature1.html
+new file mode 100644
+index 0000000..3768aca
+--- /dev/null
++++ b/feature1.html
+@@ -0,0 +1 @@
++<h1>My First Feature Branch</h1>
+```
+
+This is the same diff you would see in a pull request on GitHub. Changes made on `main` after the branch was created are not included.
+
+## Renaming a branch
+
+If you gave a branch the wrong name, or the name is not clear enough, you can rename it:
 
 ```bash
-git branch -m my-branch-name
+git branch -m old-branch-name new-branch-name
 ```
 
-After that, if you run `git branch` again you will be able to see the correct branch name.
-
-### Deleting a branch
-
-If you wanted to completely delete a specific branch you could run the following command:
+To rename the branch you are currently on, give only the new name:
 
 ```bash
-git branch -d name_of_the_branch
+git branch -m new-branch-name
 ```
 
-This would only delete the branch from your local repository, in case that you've already pushed the branch to GitHub, you can use the following command to delete the remote branch:
+Run `git branch` again to see the new name.
+
+## Deleting a branch
+
+To delete a branch, switch to another branch first and then run:
+
+```bash
+git branch -d newFeature
+```
+
+The `-d` flag deletes the branch only if its commits are already merged. If they are not, Git stops you:
+
+```text
+error: the branch 'newFeature' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D newFeature'
+```
+
+This protects you from losing work. If you are sure that you do not need those commits, use the capital `-D` flag to force the delete:
+
+```bash
+git branch -D newFeature
+```
+
+Do not delete `newFeature` now, as you will merge it in the next chapter.
+
+## Remote branches
+
+The commands above only change your local repository. If you pushed a branch to GitHub, it also exists on the remote. To list both local and remote branches, use the `-a` flag:
+
+```bash
+git branch -a
+```
+
+```text
+* main
+  newFeature
+  remotes/origin/main
+  remotes/origin/newFeature
+```
+
+To delete a branch on GitHub, run:
 
 ```bash
 git push origin --delete name_of_the_branch
 ```
 
-If you wanted to synchronize your local branches with the remote branches you could run the following command:
+When other people delete branches on GitHub, for example after a pull request is merged, your local repository still lists them under `remotes/origin/`. To remove these old references, run the following command. In this example, a `bugFix` branch was deleted on GitHub:
 
 ```bash
-git fetch
+git fetch --prune
 ```
 
-### Conclusion
+```text
+From github.com:your_username/demo-repo
+ - [deleted]         (none)     -> origin/bugFix
+```
 
-With that, our `newFeature` branch is now ahead of the main branch with 1 commit. So in order to get that new changes over to the main branch, we need to merge the `newFeature` branch into our `main` branch.
+This removes only the remote references. Your own local branches stay as they are.
 
-In the next chapter, you will learn how to merge your changes from one branch to another!
+## Wrap-up
 
-One thing that you might want to keep in mind is that in the past when creating a new GitHub repository the default branch name was called `master`. However, new repositories created on GitHub use `main` instead of `master` as the default branch name. This is part of GitHub's effort to remove unnecessary references to slavery and replace them with more inclusive terms.
+Your `newFeature` branch is now 1 commit ahead of `main`. In the next chapter, you will learn how to merge it into `main`.
+
+Older repositories often use `master` as the name of the default branch. Since October 2020, new repositories on GitHub use `main`. Git itself still uses `master` for `git init` unless you set `init.defaultBranch`, as shown in the Git configuration chapter, and Git 3.0 will switch to `main`. The commands in this book work the same way with both names.

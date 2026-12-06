@@ -4,10 +4,11 @@
 
 ### Creating a Pull Request
 
-This book has been designed so that people can easily expand it.
-To request us to review changes that you create, you will need to create a pull request.
-Creating a pull request is described in
+To suggest a change, open a pull request. The Pull Requests chapter of this book explains how, and so does
 [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github).
+
+Write in plain English that readers who are new to Git and to English can follow: short sentences, common words,
+and commands that you have tested with a current version of Git.
 
 ### File Location/Types
 
@@ -23,7 +24,7 @@ If you are adding a new translation, make sure to make a copy of the `./ebook/en
 
 ### [`ebook/{LANG}/content`](./ebook/{LANG}/content)
 
-All the Markdown files for the 'Introduction to Git and GitHub' guide are located within the [`content`](./content) directory for the specific language.
+All the Markdown files for the 'Introduction to Git and GitHub' guide are located within the `content` directory for the specific language.
 
 For example if you are adding a Bulgarian translation copy the `./ebook/en` folder to `./ebook/bg`, translate the `.md` files in the `content` directory and submit a PR.
 
@@ -31,9 +32,7 @@ For example if you are adding a Bulgarian translation copy the `./ebook/en` fold
 
 The project uses [Ibis Next](https://github.com/Hi-Folks/ibis-next), maintained by [Roberto Butti](https://github.com/roberto-butti) and originally developed by [Mohamed Said](https://github.com/themsaid).
 
-Make sure to follow the steps on how to get Ibis Next installed and how to use it here:
-
-[Getting started with Ibis Next](https://github.com/Hi-Folks/ibis-next#installation)
+To build the PDF and EPUB files on your computer, follow the steps in the [Build the eBook](README.md#build-the-ebook) section of the README.
 
 ## Issue Creation
 

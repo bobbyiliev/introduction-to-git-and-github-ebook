@@ -1,114 +1,88 @@
-# Git And VS Code
+# Git and VS Code
 
-As much as I love to use the terminal to do my daily tasks in the end, I would rather do multiple tasks within one window (GUI) or perform everything from the terminal itself.
+Visual Studio Code (VS Code) is a free code editor with Git support built in. You can stage, commit, switch branches, push, pull and resolve merge conflicts without leaving the editor. It runs the same Git that you use in the terminal, so you can mix both: use the editor for some tasks and the terminal for others.
 
-In the past, I was using the text editors (vim, nano, etc.) in my terminal to edit the code in my repositories and then go along with the git client to commit my changes. Still, then I switched to Visual Studio Code to manage and develop my code.
+## Before you start
 
-I will recommend you to check this article on why you should use Visual Studio. It is an article from Visual Studio's website itself.
+1. Install VS Code from [code.visualstudio.com/download](https://code.visualstudio.com/download). It runs on Windows, macOS and Linux.
+2. Install Git, as shown in chapter 3. VS Code does not include Git.
+3. Set your name and email, as shown in chapter 5. Git adds them to every commit, also the commits you make from VS Code.
 
-[Why you should use Visual Studio](https://code.visualstudio.com/docs/editor/whyvscode)
-
-Visual Studio Code has integrated source control management (SCM) and includes Git support in-the-box. Many other source control providers are available through extensions on the VS Code Marketplace. It also has support for handling multiple Source Control providers simultaneously so you can open all of your projects at the same time and make changes whenever this is needed.
-
-## Installing VS Code
-
-You need to install Visual Studio Code. It runs on the macOS, Linux, and Windows operating systems.
-
-Follow the platform-specific guides below:
-
-- [macOS](https://code.visualstudio.com/docs/setup/mac)
-- [Linux](https://code.visualstudio.com/docs/setup/linux)
-- [Windows](https://code.visualstudio.com/docs/setup/windows)
-
-You need to install Git first before you get these features. Make sure you install at least version 2.0.0. If you do not have git installed on your machine, feel free to check this really useful article on [How to get started with Git](https://www.digitalocean.com/community/tutorials/how-to-contribute-to-open-source-getting-started-with-git)
-
-You need to set your username and email in the Git configuration, or git will fail back to using information from your local machine when you commit. We need to provide this information because Git embeds this information into each commit we do.
-
-To set this, you can execute the following commands:
+You can also make VS Code the editor that Git opens for commit messages and other text, instead of Vim or nano:
 
 ```bash
-git config --global user.name "John Doe"
-git config --global user.email "johnde@domain.com"
+git config --global core.editor "code --wait"
 ```
 
-The information will be saved in your `~/.gitconfig` file.
+The `--wait` option tells Git to wait until you close the tab. For this to work, the `code` command must be on your `PATH`. On macOS, open the Command Palette (`Cmd+Shift+P`) and run `Shell Command: Install 'code' command in PATH`.
 
+## Open or clone a repository
+
+If you open a folder that is a Git repository, for example your `demo-repo` folder, VS Code detects it. Open the Source Control view from the Activity Bar on the left, or with `Ctrl+Shift+G`.
+
+To clone a repository, open the Command Palette (`Ctrl+Shift+P` on Windows and Linux, `Cmd+Shift+P` on macOS) and run `Git: Clone`. Paste the repository URL and choose a parent folder. When no folder is open, the Source Control view also shows a `Clone Repository` button.
+
+When you push to GitHub for the first time over HTTPS, VS Code asks you to sign in with your GitHub account in the browser.
+
+## Stage and commit
+
+The Source Control view lists your changed files under `Changes`.
+
+1. Click a file to see a diff of your changes next to the last committed version.
+2. Hover over a file and click the `+` icon to stage it. It moves to `Staged Changes`. The `-` icon unstages it again.
+3. Type a commit message in the box at the top of the view.
+4. Click `Commit`.
+
+VS Code can also suggest a commit message with GitHub Copilot when you click the sparkle icon in the message box. Always read the suggestion and edit it so that it describes your change correctly.
+
+## Branches
+
+The current branch name is shown in the Status Bar in the lower left corner. Click it to open the branch picker. From there you can switch to another branch or choose `Create new branch...`. You can also run `Git: Create Branch...` or `Git: Checkout to...` from the Command Palette.
+
+## Push and pull
+
+After you commit, the Source Control view shows a `Sync Changes` button. It pulls the new commits from GitHub and then pushes yours. The sync icon in the Status Bar shows how many commits are waiting, for example `↑2 ↓1` means two commits to push and one to pull.
+
+For a new branch that does not exist on GitHub yet, the button says `Publish Branch`. Click it to push the branch and set its upstream, like `git push -u origin newFeature`.
+
+If you only want to pull or push, use the `...` (More Actions) menu in the Source Control view.
+
+## Resolve merge conflicts
+
+When a merge or pull causes a conflict, the files appear under `Merge Changes` in the Source Control view. Open a file and VS Code marks each conflict with these actions above it:
+
+* `Accept Current Change`: keep your version.
+* `Accept Incoming Change`: keep the other version.
+* `Accept Both Changes`: keep both, one after the other.
+
+For larger conflicts, click `Resolve in Merge Editor`. The merge editor shows the incoming changes, your current changes, and the result below them. Pick the parts you want, edit the result if needed, and click `Complete Merge`. This stages the file. When all files are resolved, commit to finish the merge.
+
+## Source Control Graph
+
+Below your changes, the Source Control view shows the Source Control Graph. It draws the commit history of your branch as a graph, including commits on GitHub that you have not pulled yet and local commits that you have not pushed. Click a commit to see which files it changed.
+
+## Pull requests in VS Code
+
+Install the GitHub Pull Requests extension from the Extensions view to work with pull requests and issues inside VS Code. After you sign in, you can create a pull request from your branch, check out a teammate's pull request, review the changes, and leave comments, without opening the browser.
+
+## Commit message template
+
+If your team uses a fixed format for commit messages, you can save it as a template. Create a file called `.gitmessage` in your home folder, for example:
+
+```text
+# Title: short summary of the change
+
+# Why is this change needed?
+
+# Co-authored-by: Name <email>
 ```
-[user]
-    name = John Doe
-    email = johndoe@domain.com
-```
 
-With Git installed and set up on your local machine, you are now ready to use Git for version control with Visual Studio or using the terminal.
-
-## Cloning a repository in VS Code
-
-The good thing is that Visual Studio will auto-detect if you've opened a folder that is a repository. If you've already opened a repository, it will be visible in the Source Control View.
-
-![Cloning a repository in VS Code](https://cdn.devdojo.com/images/february2021/article1.png)
-
-If you haven't opened a folder yet, the Source Control view will give you the option to Open Folder from your local machine or Clone Repository.
-
-If you select Clone Repository, you will be asked for the URL of the remote repository (for example, on GitHub) and the parent directory under which to put the local repository.
-
-For a GitHub repository, you would find the URL from the GitHub Code dialog.
-
-## Create a branch
-
-To create a branch open the command pallet:
-
-- Windows: Ctrl + Shift + P
-- Linux: Ctrl + Shift _ P
-- MacOS: Shift + CMD + P
-
-And select `Git Create Branch...`
-
-![Create a branch](https://cdn.devdojo.com/images/february2021/artcile3.png)
-
-Then you just need to enter a name for the branch. Keep in mind that in the bottom left corner, you can see in which branch you are. The default one will be the main, and if you successfully create the branch, you should see the name of the newly created branch.
-
-![Create a branch](https://cdn.devdojo.com/images/february2021/article4.png)
-
-If you want to switch branches, you can open the command pallet and search for `Git checkout to` and then select the main branch or switch to a different branch.
-![Create a branch](https://cdn.devdojo.com/images/february2021/article5.png)
-
-## Setup a commit message template
-
-If you want to speed up the process and have a predefined template for your commit messages, you can create a simple file that will contain this information.
-
-To do that, open your terminal if you're on Linux or macOS and create the following file: .gitmessage in your home directory. To create the file, you can open it in your favorite text editor and then simply put the default content you would like and then just save and exit the file. Example content is:
+Then tell Git to use it:
 
 ```bash
-cat ~/.gitmessage
+git config --global commit.template ~/.gitmessage
 ```
 
-```
-#Title
+When you run `git commit` without `-m`, your editor opens with this text. Lines that start with `#` are removed from the final message.
 
-#Summary of the commit
-
-#Include Co-authored-by for all contributors.
-```
-
-To tell Git to use it as the default message that appears in your editor when you run `git commit` and set the `commit.template` configuration value:
-
-```bash
-$ git config --global commit.template ~/.gitmessage
-$ git commit
-```
-
-## Conclusion
-
-If you prefer to code in Visual Studio Code and you also use version control, I will recommend you to give it a go and interact with the repositories in VS code. I believe that everyone has their own style, and they might do things differently depending on their mood as well. As long as you can add/modify your code and then commit your changes to the repository, there is no exactly correct/wrong way to achieve this. For example, you can edit your code in vim and push the changes using the git client in your terminal or do the coding in Visual Studio and then commit the changes using the terminal as well. You're free to do it the way you want it and the way you find it more convenient as well. I believe that using git within VS code can make your workflow more efficient and robust.
-
-## Additional sources:
-
-* [Version Control](https://code.visualstudio.com/docs/editor/versioncontrol) - Read more about integrated Git support.
-* [Setup Overview](https://code.visualstudio.com/docs/setup/setup-overview) - Set up and start using VS Code.
-* [GitHub with Visual Studio](https://www.notion.so/Git-version-control-with-Visual-Studio-Code-8de38af5cf324b9d89c4827e32dfe173) - Read more about the GitHub support in VS code
-* You can also check this mini video tutorial on how to use the basics of Git version control in Visual Studio Code
-
-Source:
-
-* Contributed by: [Alex Georgiev](https://twitter.com/AlexGeorgiev17).
-* Initially posted [here](https://devdojo.com/alexg/version-control-with-visual-studio-code-1).
+The terminal and VS Code use the same Git repository, so you can choose the tool that fits each task. To learn more, see the [VS Code source control documentation](https://code.visualstudio.com/docs/sourcecontrol/overview) and [Working with GitHub in VS Code](https://code.visualstudio.com/docs/sourcecontrol/github).

@@ -1,222 +1,200 @@
 # GitHub CLI
 
-The GitHub CLI or `gh` is basically GitHub on command-line. 
+The GitHub CLI, `gh`, brings GitHub to your terminal. Git works with commits and branches. `gh` works with the GitHub side: repositories, issues, pull requests and GitHub Actions runs. With it, you can do most of your daily GitHub work without opening the browser.
 
-You can interact with your GitHub account directly through your command line and manage things like pull requests, issues, and other GitHub actions.
+## Install the GitHub CLI
 
-In this tutorial, I will give a quick overview of how to install `gh` and how to use it!
-
-## GitHub CLI Installation
-
-As I will be using Ubuntu, to install `gh` you need to run the following commands:
+On Debian and Ubuntu, add the official GitHub CLI package repository and install `gh` with `apt`:
 
 ```bash
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key C99B11DEB97541F0
-sudo apt-add-repository https://cli.github.com/packages
 sudo apt update
-sudo apt install gh
+sudo apt install wget -y
+sudo mkdir -p -m 755 /etc/apt/keyrings
+wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
+sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+sudo apt update
+sudo apt install gh -y
 ```
 
-If you are on a Mac, you can install `gh` using Homebrew:
+On macOS, use Homebrew:
 
 ```bash
 brew install gh
 ```
 
-For any other operating systems, I recommend following the steps from the official documentation [here](https://github.com/cli/cli#installation).
+On Windows, use WinGet:
 
-Once you have `gh` installed, you can verify that it works with the following command:
+```bash
+winget install --id GitHub.cli
+```
+
+For other systems, follow the [official installation instructions](https://github.com/cli/cli#installation). The Linux steps above can change over time, so check the [Linux install guide](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) if they do not work.
+
+Check that `gh` is installed:
 
 ```bash
 gh --version
 ```
 
-This would output the `gh` version:
-
-```
-gh version 1.0.0 (2020-09-16)
-https://github.com/cli/cli/releases/tag/v1.0.0
+```text
+gh version 2.104.0 (2026-11-16)
+https://github.com/cli/cli/releases/tag/v2.104.0
 ```
 
-In my case, I'm running the latest `gh` v1.0.0, which got released just a couple of days ago.
+## Log in to GitHub
 
-## Authentication
-
-Once you have `gh` installed, you need to login to your GitHub account.
-
-To do so, you need to run the following command:
+Most `gh` commands need access to your GitHub account. Log in with:
 
 ```bash
 gh auth login
 ```
 
-You will see the following output:
+`gh` asks a few questions. Choose `GitHub.com`, then your preferred protocol for Git (HTTPS or SSH), and then log in with a web browser:
 
+```text
+? Where do you use GitHub? GitHub.com
+? What is your preferred protocol for Git operations on this host? HTTPS
+? Authenticate Git with your GitHub credentials? Yes
+? How would you like to authenticate GitHub CLI? Login with a web browser
+
+! First copy your one-time code: 1A2B-3C4D
+Press Enter to open https://github.com/login/device in your browser...
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+✓ Logged in as your_username
 ```
-? What account do you want to log into?  [Use arrows to move, type to filter]
-> GitHub.com
-  GitHub Enterprise Server
+
+If you choose HTTPS and answer `Yes` to "Authenticate Git with your GitHub credentials", `gh` also sets up Git, so `git push` and `git pull` over HTTPS work without a personal access token.
+
+To see all commands, run `gh help`. The output is long, so here is the first part:
+
+```bash
+gh help
 ```
 
-You have an option to choose between GitHub.com or GitHub Enterprise. Click enter and then follow the authentication process.
-
-Another useful command is the `gh help` command. This will give you a list with the available `gh` commands that you could use:
-
-```
+```text
 USAGE
   gh <command> <subcommand> [flags]
 
 CORE COMMANDS
-  gist:       Create gists
-  issue:      Manage issues
-  pr:         Manage pull requests
-  release:    Manage GitHub releases
-  repo:       Create, clone, fork, and view repositories
+  auth:          Authenticate gh and git with GitHub
+  browse:        Open repositories, issues, pull requests, and more in the browser
+  codespace:     Connect to and manage codespaces
+  discussion:    Work with GitHub Discussions (preview)
+  gist:          Manage gists
+  issue:         Manage issues
+  org:           Manage organizations
+  pr:            Manage pull requests
+  project:       Work with GitHub Projects.
+  release:       Manage releases
+  repo:          Manage repositories
+  skill:         Install and manage agent skills (preview)
 
-ADDITIONAL COMMANDS
-  alias:      Create command shortcuts
-  api:        Make an authenticated GitHub API request
-  auth:       Login, logout, and refresh your authentication
-  completion: Generate shell completion scripts
-  config:     Manage configuration for gh
-  help:       Help about any command
-
-FLAGS
-  --help      Show help for command
-  --version   Show gh version
-
-EXAMPLES
-  $ gh issue create
-  $ gh repo clone cli/cli
-  $ gh pr checkout 321
-
-ENVIRONMENT VARIABLES
-  See 'gh help environment' for the list of supported environment variables.
-
-LEARN MORE
-  Use 'gh <command> <subcommand> --help' for more information about a command.
-  Read the manual at https://cli.github.com/manual
-
-FEEDBACK
-  Open an issue using 'gh issue create -R cli/cli'
+GITHUB ACTIONS COMMANDS
+  cache:         Manage GitHub Actions caches
+  run:           View details about workflow runs
+  workflow:      View details about GitHub Actions workflows
 ```
 
-Then let's clone an existing project which we will use to play with. As an example, we can use the [LaraSail](https://github.com/thedevdojo/larasail) repository. Rather than cloning the repository using the standard `git clone` command, we will use `gh` to do so:
+Add `--help` to any command to see its options, for example `gh pr create --help`.
+
+## Repositories
+
+If your local `demo-repo` folder is not on GitHub yet, one command creates the GitHub repository, adds it as `origin`, and pushes your commits:
 
 ```bash
-gh repo clone thedevdojo/larasail
+cd demo-repo
+gh repo create demo-repo --public --source=. --push
 ```
 
-You will see the following output:
-
-```
-Cloning into 'larasail'...
-```
-
-After that `cd` into that folder:
+Clone a repository. You only need the owner and the name, not the full URL:
 
 ```bash
-cd larasail
+gh repo clone cli/cli
 ```
 
-We are now ready to move to some of the more useful `gh` commands!
+Open the current repository on GitHub in your browser:
 
-## Useful GitHub CLI commands
+```bash
+gh browse
+```
 
-Using `gh`, you can pretty much get all of the information for your repository on GitHub without having even to leave your terminal.
+## Issues
 
-Here's a list of some useful commands:
-
-### Working with GitHub issues
-
-To list all open issues, run:
+Inside a repository folder, `gh` works with the issues of that repository:
 
 ```bash
 gh issue list
 ```
 
-The output that you will see is:
+```text
+Showing 2 of 2 open issues in your_username/demo-repo
 
-```
-Showing 4 of 4 open issues in thedevdojo/larasail
-
-#25  Add option to automatically create database                                                  (enhancement)  about 3 months ago
-#22  Remove PHP mcrypt as it is no longer needed                                                                 about 3 months ago
-#11  Add redis support                                                                                           about 8 months ago
-#10  Wondering about the security of storing root MySQL password in /etc/.larasail/tmp/mysqlpass                 about 3 months ago
+ID  TITLE               LABELS       UPDATED
+#2  Add a contact page  enhancement  about 1 day ago
+#1  Fix typo in README               about 3 days ago
 ```
 
-You can even create a new issue with the following command:
+Create a new issue, and view an issue by its number:
 
 ```bash
-gh issue create --label bug
+gh issue create --title "Add a footer" --body "Every page needs a footer."
+gh issue view 1
 ```
 
-Or if you wanted to view an existing issue, you could just run:
+## Pull requests
+
+After you push a branch, open a pull request for it. `--fill` uses your commit messages for the title and description:
 
 ```bash
-gh issue view '#25'
+gh pr create --fill
 ```
 
-This would return all of the information for that specific issue number:
+```text
+Creating pull request for newFeature into main in your_username/demo-repo
 
-```
-Add option to automatically create a database
-Open • bobbyiliev opened about 3 months ago • 0 comments
-
-Labels: enhancement
-
-
-  Add an option to automatically create a new database, a database user and
-  possibly update the database details in the .env file for a specific project
-
-
-
-View this issue on GitHub: https://github.com/thedevdojo/larasail/issues/25
+https://github.com/your_username/demo-repo/pull/3
 ```
 
-### Working with your GitHub repository
-
-You can use the `gh repo` command to create, clone, or view an existing repository:
+Other useful `gh pr` commands:
 
 ```bash
-gh repo create
-gh repo clone cli/cli
-gh repo view --web
+gh pr list              # list open pull requests
+gh pr checkout 3        # check out pull request 3 locally to test it
+gh pr view 3            # show the title, description and status
+gh pr checks 3          # show the results of the checks
+gh pr merge 3 --squash --delete-branch
 ```
 
-For example, if we ran the `gh repo view`, we would see the same README information for our repository directly in our terminal.
+The last command merges pull request 3 with "Squash and merge" and deletes the branch on GitHub and on your computer.
 
-### Working with Pull requests
+## GitHub Actions runs
 
-You can use the `gh pr` command with a set of arguments to fully manage your pull requests.
+List the latest workflow runs in the repository:
 
-Some of the available options are:
-
-```
-  checkout:   Check out a pull request in git
-  checks:     Show CI status for a single pull request
-  close:      Close a pull request
-  create:     Create a pull request
-  diff:       View changes in a pull request
-  list:       List and filter pull requests in this repository
-  merge:      Merge a pull request
-  ready:      Mark a pull request as ready for review
-  reopen:     Reopen a pull request
-  review:     Add a review to a pull request
-  status:     Show status of relevant pull requests
-  view:       View a pull request
+```bash
+gh run list
 ```
 
-With the above commands, you are ready to execute some of the main GitHub actions you would typically take directly in your terminal!
+```text
+STATUS  TITLE              WORKFLOW  BRANCH      EVENT         ID           ELAPSED  AGE
+✓       Add feature1 page  CI        newFeature  pull_request  20417263815  14s      about 2 minutes ago
+```
 
-### Conclusion
+Follow a run while it is in progress. `gh` asks you to pick a run and shows each step until the run finishes:
 
-Now you know what the GitHub CLI tool is and how to use it! For more information, I would recommend checking out the official documentation here:
+```bash
+gh run watch
+```
 
-[https://cli.github.com/manual/](https://cli.github.com/manual/)
+You will learn more about GitHub Actions in a later chapter.
 
-I'm a big fan of all command-line tools! They can make your life easier and automate a lot of the daily repetitive tasks!
+## Summary
 
-Initially posted here:
-[What is GitHub CLI and how to get started](https://devdojo.com/bobbyiliev/what-is-github-cli-and-how-to-get-started)
+* Install `gh` from the official package repository, Homebrew or WinGet.
+* Run `gh auth login` once. It can also set up Git for HTTPS.
+* Use `gh repo`, `gh issue`, `gh pr` and `gh run` to work with GitHub from the terminal.
+
+For all commands and options, see the [GitHub CLI manual](https://cli.github.com/manual/).

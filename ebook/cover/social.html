@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0c0c0d; }
+  svg { display: block; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .sans { font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.1" fill="#1c1c1e"/>
+    </pattern>
+    <radialGradient id="glow" cx="30%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#17171a"/>
+      <stop offset="1" stop-color="#0c0c0d"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- commit graph: main, a feature branch that merges back, and one still open -->
+  <g stroke="#2c2c30" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="660" y1="470" x2="1130" y2="470"/>
+    <path d="M730 470 C 760 470, 770 410, 805 410 L 940 410 C 975 410, 985 470, 1015 470"/>
+    <path d="M1015 470 C 1045 470, 1055 530, 1090 530 L 1130 530"/>
+  </g>
+  <g fill="#0c0c0d" stroke="#3a3a3f" stroke-width="3">
+    <circle cx="660" cy="470" r="11"/>
+    <circle cx="730" cy="470" r="11"/>
+    <circle cx="870" cy="470" r="11"/>
+    <circle cx="1015" cy="470" r="11"/>
+    <circle cx="830" cy="410" r="11"/>
+    <circle cx="915" cy="410" r="11"/>
+    <circle cx="1090" cy="530" r="11"/>
+  </g>
+  <circle cx="1130" cy="530" r="11" fill="#f05a3c" opacity="0.6"/>
+
+  <!-- label -->
+  <text class="mono" x="80" y="118" font-size="26" font-weight="500" fill="#f05a3c" letter-spacing="4">&gt;_ OPEN-SOURCE EBOOK</text>
+
+  <!-- title -->
+  <g class="sans" font-weight="700" letter-spacing="-2">
+    <text x="78" y="252" font-size="72" fill="#f2efe8">Introduction to</text>
+    <text x="74" y="370" font-size="118" fill="#f05a3c">Git &amp; GitHub</text>
+  </g>
+
+  <!-- subtitle -->
+  <text class="sans" x="80" y="450" font-weight="300" font-size="36" fill="#c9c6bf">From your first commit</text>
+  <text class="sans" x="80" y="500" font-weight="300" font-size="36" fill="#c9c6bf">to your first pull request</text>
+
+  <!-- footer -->
+  <text class="mono" x="80" y="575" font-size="24" fill="#a9a6a0" letter-spacing="1">git.bobby.sh · Bobby Iliev · 2026 edition</text>
+</svg>
+</body>
+</html>

@@ -11,3 +11,5 @@ magick cover.png -quality 88 -strip -interlace JPEG ebook/en/assets/cover.jpg
 ```
 
 The Portuguese and Hindi translations keep their own covers.
+
+`social.html` is the source of `ebook/cover/social.jpg`, the preview image that sites like X and LinkedIn show for [git.bobby.sh](https://git.bobby.sh). Render it the same way at 1200x630 pixels.

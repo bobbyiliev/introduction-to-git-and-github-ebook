@@ -1,0 +1,32 @@
+{
+  "front": "../cover/cover.html",
+  "accent": "#f05a3c",
+  "front_replace": {
+    "OPEN-SOURCE EBOOK": "OPEN-SOURCE BOOK"
+  },
+  "spine": [
+    "Introduction to",
+    "Git & GitHub"
+  ],
+  "author": "Bobby Iliev",
+  "website": "bobbyiliev.com",
+  "headline": [
+    "Track your code,",
+    "work as a team."
+  ],
+  "blurb": [
+    "This book teaches you the basics of version control: how to track the changes in your code, how to put your projects on GitHub, and how to work with other people through branches and pull requests.",
+    "You do not need any experience with Git. Each chapter covers one topic, in the order you will need it."
+  ],
+  "learn": [
+    "Commits, diffs and history",
+    "Pushing to GitHub",
+    "Branches and merges",
+    "Undoing changes",
+    "Forks and pull requests",
+    "The GitHub CLI",
+    "Stash, aliases and rebase",
+    "GitHub Actions basics"
+  ],
+  "author_bio": "Bobby Iliev has worked as a Linux DevOps Engineer since 2014. A Linux lover and a supporter of open source, he shares what he learns at bobbyiliev.com."
+}
